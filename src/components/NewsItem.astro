@@ -1,0 +1,36 @@
+---
+// Icon and colour beside each news item, by what kind of news it is.
+const newsKinds = {
+  paper: {
+    tile: 'bg-accent-100 text-accent-700 dark:bg-accent-800 dark:text-accent-200',
+    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/>',
+  },
+  visit: {
+    tile: 'bg-coast-soft text-coast-deep dark:bg-amber-900/50 dark:text-amber-200',
+    icon: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  },
+  work: {
+    tile: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200',
+    icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
+  },
+};
+
+interface Props {
+  date: string;
+  kind: keyof typeof newsKinds;
+  /** HTML. */
+  body: string;
+}
+const { date, kind, body } = Astro.props;
+---
+
+<li class="grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-0.5 px-4 py-4 sm:grid-cols-[2.25rem_4.5rem_1fr] sm:px-5">
+  <span
+    class={`row-span-2 flex h-9 w-9 items-center justify-center rounded-lg sm:row-span-1 ${newsKinds[kind].tile}`}
+    aria-hidden="true"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={newsKinds[kind].icon} />
+  </span>
+  <span class="meta sm:pt-2">{date}</span>
+  <p class="sm:pt-1.5 text-[15px] leading-relaxed text-ink-muted dark:text-zinc-300" set:html={body} />
+</li>

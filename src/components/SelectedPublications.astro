@@ -35,25 +35,23 @@ function resolveImage(image: string | undefined): string | null {
 }
 ---
 
-<ul class="space-y-10">
+<ul class="space-y-12">
   {sorted.map((pub) => {
     const resolvedImage = resolveImage(pub.image);
+    const colors = COLOR_CLASSES[projects.find((p) => p.slug === pub.projects[0])?.color ?? 'slate'];
     return (
-      <li class="grid items-start gap-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-        <div class="max-w-[16rem] sm:max-w-none">
+      <li class="grid items-start gap-4 sm:grid-cols-[13rem_1fr] sm:gap-7">
+        <div class={`max-w-[18rem] rounded-xl p-2 sm:max-w-none ${colors.mat}`}>
           {resolvedImage ? (
             <img
               src={resolvedImage}
               alt={`Figure from ${pub.title}`}
               loading="lazy"
-              class="aspect-[4/3] w-full rounded-lg bg-zinc-100 object-cover ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800"
+              class="aspect-[4/3] w-full rounded-md bg-white object-cover"
             />
           ) : (
-            <div
-              class="flex aspect-[4/3] w-full items-center justify-center rounded-lg bg-zinc-100/60 px-3 text-center ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:ring-zinc-800"
-              aria-hidden="true"
-            >
-              <span class="font-mono text-[11px] uppercase tracking-widest text-ink-subtle dark:text-zinc-500">
+            <div class="flex aspect-[4/3] w-full items-center justify-center px-3 text-center" aria-hidden="true">
+              <span class="text-sm font-medium text-ink-muted dark:text-zinc-300">
                 {pub.venueShort ?? pub.venue} {pub.year}
               </span>
             </div>
@@ -61,9 +59,11 @@ function resolveImage(image: string | undefined): string | null {
         </div>
 
         <div class="min-w-0">
-          <p class="meta mb-1.5">
-            {pub.venueShort ?? pub.venue} {pub.year}
-            {pub.findings && ' · Findings'}
+          <p class="mb-2 flex flex-wrap items-center gap-2">
+            <span class={`rounded-md px-2 py-0.5 text-xs font-semibold ${colors.solid}`}>
+              {pub.venueShort ?? pub.venue} {pub.year}
+            </span>
+            {pub.findings && <span class="meta">Findings</span>}
           </p>
           {pub.award && (
             <p class="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
@@ -81,12 +81,12 @@ function resolveImage(image: string | undefined): string | null {
           {pub.url ? (
             <a
               href={pub.url}
-              class="font-serif text-lg leading-snug text-ink transition-colors hover:text-accent-700 dark:text-zinc-100 dark:hover:text-accent-300 md:text-xl"
+              class="font-serif text-xl font-semibold leading-snug text-ink transition-colors hover:text-accent-700 dark:text-zinc-100 dark:hover:text-accent-300"
             >
               {pub.title}
             </a>
           ) : (
-            <span class="font-serif text-lg leading-snug text-ink dark:text-zinc-100 md:text-xl">
+            <span class="font-serif text-xl font-semibold leading-snug text-ink dark:text-zinc-100">
               {pub.title}
             </span>
           )}

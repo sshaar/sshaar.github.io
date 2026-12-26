@@ -47,6 +47,10 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['multimodal-video-qa'],
     url: 'https://arxiv.org/abs/2611.00383',
+    selected: true,
+    image: '/publications/lf-videoqa.jpg',
+    description:
+      'A benchmark of more than 6,300 open-ended theory-of-mind questions over 94 recent films, where each answer has to combine evidence from scenes spread across the movie. Answers are scored against question-specific rubrics, and even models given the full screenplay leave out many of the required claims.',
   },
   {
     id: 'frye-2026-heart-transplant',

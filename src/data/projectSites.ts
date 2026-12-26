@@ -8,6 +8,9 @@ import { publications } from './publications';
 const entries = [
   { pubId: 'shaar-2027-lf-videoqa', name: 'LF-VideoQA' },
   { pubId: 'shaar-2026-movierecapsqa', name: 'MovieRecapsQA' },
+  { pubId: 'shaar-2025-triggers', name: 'Are Triggers Needed?' },
+  { pubId: 'shaar-2020-known-lie', name: 'That Is a Known Lie' },
+  { pubId: 'dasanmartino-2020-prta', name: 'Prta' },
 ];
 
 export const projectSites = entries.map(({ pubId, name }) => {

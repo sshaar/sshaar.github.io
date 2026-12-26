@@ -1,0 +1,110 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+
+const authors = [
+  { name: 'Giovanni Da San Martino' },
+  { name: 'Shaden Shaar' },
+  { name: 'Yifan Zhang' },
+  { name: 'Seunghak Yu' },
+  { name: 'Alberto Barrón-Cedeño' },
+  { name: 'Preslav Nakov' },
+];
+
+// Snippets and marked spans from Table 1 of the paper; [brackets] mark the span.
+const examples = [
+  { technique: 'Loaded language', text: '[Outrage] as Donald Trump suggests injecting disinfectant to kill virus.' },
+  { technique: 'Name calling, labeling', text: 'WHO: Coronavirus emergency is ‘[Public Enemy Number 1]’' },
+  { technique: 'Repetition', text: 'I still have a [dream]. It is a [dream] deeply rooted in the American [dream]. I have a [dream] that …' },
+  { technique: 'Exaggeration, minimization', text: 'Coronavirus [‘risk to the American people remains very low’], Trump said.' },
+  { technique: 'Doubt', text: '[Can the same be said for the Obama Administration]?' },
+  { technique: 'Causal oversimplification', text: '[If France had not have declared war on Germany then World War II would have never happened.]' },
+  { technique: 'Black-and-white fallacy', text: 'Francis said these words: “[Everyone is guilty for the good he could have done and did not do … If we do not oppose evil, we tacitly feed it.]”' },
+  { technique: 'Straw man', text: '“Take it seriously, but with a large grain of salt.” [Which is just Allen’s more nuanced way of saying: “Don’t believe it.”]' },
+];
+const others = [
+  'appeal to authority', 'appeal to fear or prejudice', 'bandwagon', 'flag-waving', 'obfuscation', 'red herring',
+  'reductio ad hitlerum', 'slogans', 'thought-terminating clichés', 'whataboutism',
+];
+
+const bibtex = `
+@inproceedings{da-san-martino-etal-2020-prta,
+  title     = "{P}rta: A System to Support the Analysis of Propaganda Techniques in the News",
+  author    = "Da San Martino, Giovanni and Shaar, Shaden and Zhang, Yifan and
+               Yu, Seunghak and Barr{\\'o}n-Cede{\\~n}o, Alberto and Nakov, Preslav",
+  booktitle = "Proceedings of the 58th Annual Meeting of the Association for
+               Computational Linguistics: System Demonstrations",
+  month     = jul,
+  year      = "2020",
+  address   = "Online",
+  publisher = "Association for Computational Linguistics",
+  url       = "https://aclanthology.org/2020.acl-demos.32/",
+  doi       = "10.18653/v1/2020.acl-demos.32",
+  pages     = "287--293"
+}`;
+---
+
+<ProjectLayout
+  pubId="dasanmartino-2020-prta"
+  summary="Prta reads news articles and highlights the exact phrases that use a propaganda technique, naming the technique each time, so readers can see how a text is trying to persuade them."
+  authors={authors}
+  affiliation="Qatar Computing Research Institute, HBKU; MIT CSAIL; Università di Bologna"
+  bibtex={bibtex}
+>
+  <section class="project-section" aria-labelledby="techniques">
+    <h2 id="techniques" class="section-heading">What it looks for</h2>
+    <p class="project-text">
+      Prta detects 18 techniques. Here are eight, with the example the paper gives for each. The highlighted words are
+      the part that uses the technique.
+    </p>
+    <dl class="mt-8 border-t border-zinc-300 dark:border-zinc-700">
+      {examples.map((e) => (
+        <div class="grid gap-1.5 border-b border-zinc-200 py-4 dark:border-zinc-800 sm:grid-cols-[12rem_1fr] sm:gap-6">
+          <dt class="text-sm font-medium leading-7 text-ink dark:text-zinc-100">{e.technique}</dt>
+          <dd class="font-serif text-lg leading-relaxed text-ink dark:text-zinc-200">
+            {e.text.split(/[[\]]/).map((part, i) => (i % 2 ? <mark class="marked">{part}</mark> : part))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ink-muted dark:text-zinc-400">
+      The other ten: {others.join(', ')}.
+    </p>
+  </section>
+
+  <section class="project-section" aria-labelledby="system">
+    <h2 id="system" class="section-heading">The system</h2>
+    <figure class="mt-6">
+      <img
+        src="/publications/prta.png"
+        width="1197"
+        height="526"
+        alt="Prta showing a Guardian opinion piece about Brexit. Phrases in the article are highlighted in different colors, a pop-up defines “Loaded Language”, and side panels filter by topic, date, political bias, confidence and technique."
+        class="h-auto w-full rounded-lg border border-zinc-300 bg-white dark:border-zinc-700"
+      />
+      <figcaption class="mt-3 text-sm leading-relaxed text-ink-muted dark:text-zinc-400">
+        An article in Prta. Each color is a technique, and hovering over a phrase explains it.
+      </figcaption>
+    </figure>
+    <ul class="mt-8 max-w-2xl list-disc space-y-3 pl-5 leading-relaxed text-ink-muted marker:text-zinc-400 dark:text-zinc-300">
+      <li>It collected articles from about 250 news feeds, Twitter accounts and websites, and grouped them by topic.</li>
+      <li>Readers could compare how often outlets used each technique, and filter by date, keyword or political leaning.</li>
+      <li>They could also paste in their own text or a link, or use the API.</li>
+    </ul>
+    <p class="project-text">
+      The public demo ran at tanbih.org/prta and is no longer online. The paper shows what it looked like.
+    </p>
+  </section>
+
+  <section class="project-section" aria-labelledby="model">
+    <h2 id="model" class="section-heading">The model</h2>
+    <p class="project-text">
+      Prta runs on a BERT-based model trained on 350,000 words of news that professional annotators marked up by hand.
+      It learns two things together: whether a sentence contains propaganda, and which words use which technique. If it
+      is confident a sentence has none, it marks nothing in it.
+    </p>
+    <p class="project-text">
+      It scored 60.7 F1 at spotting sentences with propaganda, against 57.7 for a BERT baseline. Finding the exact
+      phrase and technique is much harder: 22.6 F1, against 21.4.
+    </p>
+  </section>
+</ProjectLayout>

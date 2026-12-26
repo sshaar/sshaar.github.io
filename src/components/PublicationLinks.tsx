@@ -35,6 +35,13 @@ const ICONS: Record<PublicationLinkLabel, ReactNode> = {
       <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
     </g>
   ),
+  // Play button on a screen
+  Video: (
+    <g {...outline}>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m10 8.5 5.5 3.5-5.5 3.5z" />
+    </g>
+  ),
   // GitHub mark
   Code: (
     <path
@@ -44,9 +51,9 @@ const ICONS: Record<PublicationLinkLabel, ReactNode> = {
   ),
 };
 
-/** Icon-and-label links for a paper. */
-export default function PublicationLinks({ pub }: { pub: Publication }) {
-  const links = publicationLinks(pub);
+/** Icon-and-label links for a paper. `omit` drops one, such as Website on the website itself. */
+export default function PublicationLinks({ pub, omit }: { pub: Publication; omit?: PublicationLinkLabel }) {
+  const links = publicationLinks(pub).filter((l) => l.label !== omit);
   if (links.length === 0) return null;
   return (
     <ul className="mt-3 flex flex-wrap gap-2">

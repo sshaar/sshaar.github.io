@@ -1,0 +1,154 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResultsTable from '../../components/ResultsTable.astro';
+
+const authors = [
+  { name: 'Shaden Shaar', equal: true },
+  { name: 'Wayne Chen', equal: true },
+  { name: 'Maitreyi Chatterjee' },
+  { name: 'Barry Wang' },
+  { name: 'Wenting Zhao' },
+  { name: 'Claire Cardie' },
+];
+
+// Document DEV-MUC3-1251 with its trigger annotations, from data/MUC/all_splits.json in Triggers-Data.
+const doc =
+  'quito, 30 apr 90 (afp) -- [text] ecuadoran social communications secretary pedro saad announced today that a group of colombians dressed as military men on 28 april kidnapped u.s. citizen scott heyndal, killed a colombian, and wounded an ecuadorean. heyndal and his companions were traveling aboard a small boat on the san miguel river in the amazon region when they were attacked with automatic weapons by the colombians from a larger vessel.';
+
+const events = ['Kidnapping', 'Attack'] as const;
+const sources = ['Human', 'LLM', 'Keyword'] as const;
+const triggers: Record<(typeof events)[number], Record<(typeof sources)[number], string[]>> = {
+  Kidnapping: {
+    Human: ['kidnapped'],
+    LLM: ['kidnapped'],
+    Keyword: ['military', 'kidnapped', 'killed', 'wounded', 'weapons'],
+  },
+  Attack: {
+    Human: ['killed'],
+    LLM: ['kidnapped', 'attacked'],
+    Keyword: ['military', 'killed', 'wounded', 'attacked', 'weapons'],
+  },
+};
+const split = (words: string[]) => doc.split(new RegExp(`\\b(${words.join('|')})\\b`));
+
+const bibtex = `
+@article{shaar-etal-2025-triggers,
+  title     = "Are Triggers Needed for Document-Level Event Extraction?",
+  author    = "Shaar, Shaden and Chen, Wayne and Chatterjee, Maitreyi and
+               Wang, Barry and Zhao, Wenting and Cardie, Claire",
+  journal   = "Transactions of the Association for Computational Linguistics",
+  volume    = "13",
+  year      = "2025",
+  publisher = "MIT Press",
+  url       = "https://aclanthology.org/2025.tacl-1.71/",
+  doi       = "10.1162/tacl.a.51",
+  pages     = "1560--1577"
+}`;
+---
+
+<ProjectLayout
+  pubId="shaar-2025-triggers"
+  summary="Event extraction systems usually look for a trigger first: the word that signals an event happened. We tested whether that step helps when the input is a whole document, and found that it depends on the documents."
+  authors={authors}
+  affiliation="Cornell University"
+  bibtex={bibtex}
+>
+  <section class="project-section" aria-labelledby="what">
+    <h2 id="what" class="section-heading">What counts as a trigger?</h2>
+    <p class="project-text">
+      This news report describes two events. Pick an event and a source to see which words were marked as
+      its triggers. The sources often disagree.
+    </p>
+
+    <div id="trigger-demo" class="mt-6 overflow-hidden rounded-xl border border-zinc-300 bg-paper-raised dark:border-zinc-700 dark:bg-zinc-900">
+      <div class="flex flex-wrap gap-x-8 gap-y-3 border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
+        {[
+          { legend: 'Event', name: 'event', options: events },
+          { legend: 'Marked by', name: 'source', options: sources },
+        ].map((group) => (
+          <fieldset class="flex flex-wrap items-center gap-x-1 gap-y-2">
+            <legend class="float-left mr-2 text-sm text-ink-muted dark:text-zinc-400">{group.legend}</legend>
+            {group.options.map((option, i) => (
+              <label class="cursor-pointer">
+                <input type="radio" name={group.name} value={option} checked={i === 0} class="peer sr-only" autocomplete="off" />
+                <span class="block rounded-md px-2.5 py-1.5 sm:px-3 text-sm font-medium text-ink-muted transition-colors hover:text-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-600 dark:text-zinc-400 dark:hover:text-zinc-100 dark:peer-checked:bg-zinc-100 dark:peer-checked:text-zinc-900">
+                  {option}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      <div class="px-5 py-5 font-serif text-lg leading-loose text-ink dark:text-zinc-200" aria-live="polite">
+        {events.map((event) =>
+          sources.map((source) => (
+            <p data-view={`${event} ${source}`} hidden={event !== events[0] || source !== sources[0]}>
+              {split(triggers[event][source]).map((part, i) => (i % 2 ? <mark class="marked">{part}</mark> : part))}
+            </p>
+          )),
+        )}
+      </div>
+    </div>
+    <p class="mt-3 text-sm leading-relaxed text-ink-muted dark:text-zinc-400">
+      Document DEV-MUC3-1251 from the MUC dataset, with the annotations we released. The dataset text is lowercase.
+    </p>
+  </section>
+
+  <section class="project-section" aria-labelledby="found">
+    <h2 id="found" class="section-heading">Triggers helped on one dataset out of three</h2>
+    <p class="project-text">
+      We trained four extraction models (TANL, DEGREE, GTT and GENIE) with triggers from people, from an LLM,
+      from keyword lists and picked at random, and compared them with versions that use no triggers at all.
+    </p>
+    <ResultsTable
+      caption="F1 of the best fine-tuned system for each kind of trigger (Table 2 in the paper). Bars run from 0 to 100."
+      rowHeading="Triggers"
+      columns={['MUC', 'WikiEvents', 'CMNEE']}
+      max={100}
+      rows={[
+        { label: 'None', values: [59.7, 36.1, 78.9] },
+        { label: 'Human', values: [56.6, 47.1, 78.2] },
+        { label: 'LLM', values: [56.7, 38.8, 71.5] },
+        { label: 'Keyword', values: [53.2, 31.6, 64.0] },
+        { label: 'Random', values: [53.8, 34.3, 59.5] },
+      ]}
+    />
+    <ul class="mt-8 max-w-2xl list-disc space-y-3 pl-5 leading-relaxed text-ink-muted marker:text-zinc-400 dark:text-zinc-300">
+      <li>
+        <strong class="font-semibold text-ink dark:text-zinc-100">Few events per document: skip them.</strong>
+        MUC and CMNEE average about one or two events per document, and the best system on both used no triggers.
+      </li>
+      <li>
+        <strong class="font-semibold text-ink dark:text-zinc-100">Many events close together: use good ones.</strong>
+        WikiEvents averages about 16 events per document, and human triggers gave the best result.
+      </li>
+      <li>
+        <strong class="font-semibold text-ink dark:text-zinc-100">Describing the event helps when triggers are poor.</strong>
+        Models given a written template and definition of the event held up better with bad triggers.
+      </li>
+      <li>
+        <strong class="font-semibold text-ink dark:text-zinc-100">Prompted LLMs are different.</strong>
+        GPT-4o and GPT-4o mini usually did better with triggers in their examples, sometimes even random ones,
+        but did not beat the best fine-tuned models.
+      </li>
+    </ul>
+  </section>
+
+  <section class="project-section" aria-labelledby="data">
+    <h2 id="data" class="section-heading">Data</h2>
+    <p class="project-text">
+      The <a class="link" href="https://github.com/WayneChen2021/Triggers-Data">Triggers-Data repository</a> has the
+      trigger annotations for MUC, WikiEvents and an English translation of CMNEE, along with our scorer. MUC had no
+      human trigger annotations before this, so we hired nine annotators to add them.
+    </p>
+  </section>
+</ProjectLayout>
+
+<script>
+  const demo = document.getElementById('trigger-demo');
+  const picked = (name: string) => demo?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value;
+  demo?.addEventListener('change', () => {
+    const view = `${picked('event')} ${picked('source')}`;
+    demo.querySelectorAll<HTMLElement>('[data-view]').forEach((el) => (el.hidden = el.dataset.view !== view));
+  });
+</script>

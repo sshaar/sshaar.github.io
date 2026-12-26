@@ -1,0 +1,159 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResultsTable from '../../components/ResultsTable.astro';
+
+const authors = [
+  { name: 'Shaden Shaar' },
+  { name: 'Nikolay Babulkov' },
+  { name: 'Giovanni Da San Martino' },
+  { name: 'Preslav Nakov' },
+];
+
+// Table 1 of the paper.
+const pairs = [
+  {
+    said: 'Richard Nixon released tax returns when he was under audit.',
+    checked: ['Richard Nixon released tax returns when he was under audit.'],
+    note: 'The easy case: word for word.',
+  },
+  {
+    said: 'Hillary wants to give amnesty.',
+    checked: ['Says Hillary Clinton “wants to have open borders.”'],
+    note: 'The same point in different words.',
+  },
+  {
+    said: 'He actually advocated for the actions we took in Libya and urged that Gadhafi be taken out, after actually doing some business with him one time.',
+    checked: [
+      'Says Donald Trump is “on record extensively supporting the intervention in Libya.”',
+      'When Moammar Gadhafi was set to visit the United Nations, and no one would let him stay in New York, Trump allowed Gadhafi to set up an elaborate tent at his Westchester County (New York) estate.',
+    ],
+    note: 'One sentence with two claims, each checked separately.',
+  },
+];
+
+const FUNCTION_WORDS = new Set('a an and at be for he him his in is no of on one that the to took was we when with would'.split(' '));
+const words = (s: string) => s.toLowerCase().match(/[a-z]+/g) ?? [];
+/** Splits text into pieces, flagging the content words that also appear in `other`. */
+const shared = (text: string, other: string) => {
+  const inOther = new Set(words(other));
+  return text.split(/([A-Za-z]+)/).map((piece) => {
+    const w = piece.toLowerCase();
+    return { piece, hit: inOther.has(w) && !FUNCTION_WORDS.has(w) };
+  });
+};
+
+const bibtex = `
+@inproceedings{shaar-etal-2020-known,
+  title     = "That is a Known Lie: Detecting Previously Fact-Checked Claims",
+  author    = "Shaar, Shaden and Babulkov, Nikolay and
+               Da San Martino, Giovanni and Nakov, Preslav",
+  booktitle = "Proceedings of the 58th Annual Meeting of the
+               Association for Computational Linguistics",
+  month     = jul,
+  year      = "2020",
+  address   = "Online",
+  publisher = "Association for Computational Linguistics",
+  url       = "https://aclanthology.org/2020.acl-main.332/",
+  doi       = "10.18653/v1/2020.acl-main.332",
+  pages     = "3607--3618"
+}`;
+---
+
+<ProjectLayout
+  pubId="shaar-2020-known-lie"
+  summary="Politicians repeat themselves and viral claims come back. Before spending hours checking a claim, it is worth finding out whether someone already has. We defined that task and released the first datasets for it."
+  authors={authors}
+  affiliation="Qatar Computing Research Institute, HBKU, and Sofia University"
+  bibtex={bibtex}
+>
+  <section class="project-section" aria-labelledby="task">
+    <h2 id="task" class="section-heading">The same claim can look very different</h2>
+    <p class="project-text">
+      Given something a person said, the system ranks a database of fact-checked claims so that the ones that help
+      verify it come first. These examples pair lines from the 2016 US presidential debates with claims PolitiFact
+      had checked. Highlighted words appear on both sides. In a sample of 100 PolitiFact pairs, 48 could not be
+      matched just by comparing the text.
+    </p>
+
+    <div class="mt-8 border-t border-zinc-300 dark:border-zinc-700">
+      {pairs.map((p) => (
+        <div class="border-b border-zinc-300 py-6 dark:border-zinc-700">
+          <div class="grid gap-5 sm:grid-cols-2 sm:gap-8">
+            <div>
+              <h3 class="text-sm font-medium text-ink-muted dark:text-zinc-400">Said in a debate</h3>
+              <p class="mt-2 font-serif text-lg leading-relaxed text-ink dark:text-zinc-100">
+                {shared(p.said, p.checked.join(' ')).map((s) => (s.hit ? <mark class="marked">{s.piece}</mark> : s.piece))}
+              </p>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-ink-muted dark:text-zinc-400">Already fact-checked</h3>
+              {p.checked.map((c) => (
+                <p class="mt-2 font-serif text-lg leading-relaxed text-ink dark:text-zinc-100 [&+p]:mt-4">
+                  {shared(c, p.said).map((s) => (s.hit ? <mark class="marked">{s.piece}</mark> : s.piece))}
+                </p>
+              ))}
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-ink-muted dark:text-zinc-400">{p.note}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="project-section" aria-labelledby="datasets">
+    <h2 id="datasets" class="section-heading">Two datasets</h2>
+    <dl class="mt-6 grid gap-8 sm:grid-cols-2">
+      <div>
+        <dt class="font-semibold text-ink dark:text-zinc-100">PolitiFact</dt>
+        <dd class="mt-2 leading-relaxed text-ink-muted dark:text-zinc-300">
+          768 pairs from 78 debates, speeches and other public events between 2012 and 2019, matched against
+          16,636 fact-checked claims.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-ink dark:text-zinc-100">Snopes</dt>
+        <dd class="mt-2 leading-relaxed text-ink-muted dark:text-zinc-300">
+          1,000 tweets, each paired with the claim it makes, matched against 10,396 fact-checked claims.
+        </dd>
+      </div>
+    </dl>
+    <p class="project-text">
+      Data is in the <a class="link" href="https://github.com/sshaar/That-is-a-Known-Lie">GitHub repository</a>.
+    </p>
+  </section>
+
+  <section class="project-section" aria-labelledby="results">
+    <h2 id="results" class="section-heading">Matching words and meaning together works best</h2>
+    <p class="project-text">
+      BM25 finds claims that share words. Sentence-BERT finds claims with similar meaning. Our reranker learns from
+      both, and beats either one alone on both datasets.
+    </p>
+    <ResultsTable
+      caption="Mean reciprocal rank of the best version of each method on the test sets (Tables 5 and 6 in the paper). 1 would mean the right claim always comes first. Bars run from 0 to 1."
+      rowHeading="Method"
+      columns={['PolitiFact', 'Snopes']}
+      max={1}
+      digits={3}
+      rows={[
+        { label: 'BM25', values: [0.565, 0.664] },
+        { label: 'Sentence-BERT', values: [0.517, 0.543] },
+        { label: 'Reranker using both', values: [0.608, 0.788] },
+      ]}
+    />
+  </section>
+
+  <section class="project-section" aria-labelledby="next">
+    <h2 id="next" class="section-heading">What came next</h2>
+    <ul class="mt-5 max-w-2xl space-y-4 leading-relaxed text-ink-muted dark:text-zinc-300">
+      <li>
+        <a class="link font-medium text-ink dark:text-zinc-100" href="https://aclanthology.org/2022.findings-emnlp.151/">Assisting the Human Fact-Checkers</a>
+        (Findings of EMNLP 2022) takes a whole document and finds every sentence that an earlier fact-check can settle.
+        <a class="link" href="https://github.com/firojalam/assisting-fact-checking">Code and data</a>.
+      </li>
+      <li>
+        <a class="link font-medium text-ink dark:text-zinc-100" href="https://aclanthology.org/2022.findings-naacl.122/">The Role of Context in Detecting Previously Fact-Checked Claims</a>
+        (Findings of NAACL 2022) looks at how the text around a claim helps match it.
+      </li>
+    </ul>
+  </section>
+</ProjectLayout>

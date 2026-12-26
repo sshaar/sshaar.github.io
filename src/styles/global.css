@@ -10,26 +10,22 @@
 
   :root {
     color-scheme: light;
-    --bg: 255 254 251;
-    --bg-raised: 255 255 255;
-    --fg: 26 33 41;
-    --fg-muted: 74 84 96;
-    --border: 223 230 237;
-    --accent: 27 98 166;
-    --sky-band: 217 235 251;
-    --sky-surf: 158 208 226;
+    --bg: 246 243 237;
+    --bg-raised: 253 251 247;
+    --fg: 28 27 24;
+    --fg-muted: 86 83 76;
+    --border: 227 222 211;
+    --accent: 38 102 95;
   }
 
   html.dark {
     color-scheme: dark;
-    --bg: 12 21 32;
-    --bg-raised: 21 33 48;
-    --fg: 230 236 242;
-    --fg-muted: 170 181 194;
-    --border: 34 48 63;
-    --accent: 134 189 238;
-    --sky-band: 18 46 77;
-    --sky-surf: 28 82 104;
+    --bg: 14 14 17;
+    --bg-raised: 23 23 27;
+    --fg: 232 232 234;
+    --fg-muted: 176 176 186;
+    --border: 39 39 44;
+    --accent: 130 185 178;
   }
 
   html {
@@ -79,71 +75,50 @@
     @apply mx-auto w-full max-w-3xl min-w-0;
   }
 
-  /* Contains HeroBackdrop: clips its overhang without a sideways scrollbar
-     (`clip`, unlike `hidden`, keeps the sticky rail working). */
-  .bleed-root {
-    overflow-x: clip;
-    isolation: isolate;
-  }
-
-  /* Short line of context beside a page title. */
+  /* Small-caps mono label above sections. */
   .section-label {
-    @apply text-base font-medium text-accent-700 dark:text-accent-200;
-  }
-
-  .page-title {
-    @apply font-serif text-5xl font-semibold leading-tight tracking-tight text-accent-800
-      dark:text-white md:text-6xl;
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent-700 dark:text-accent-300;
   }
 
   .section-heading {
-    @apply font-serif text-[1.75rem] font-semibold leading-snug text-accent-800 dark:text-zinc-100 md:text-[2rem];
-  }
-
-  /* A small gold wave under each heading, echoing the one under the hero. */
-  .section-heading::after {
-    content: '';
-    @apply mt-1.5 block h-2 w-12 bg-coast;
-    -webkit-mask: var(--squiggle) left center / 24px 8px repeat-x;
-    mask: var(--squiggle) left center / 24px 8px repeat-x;
-    --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M-12 4C-8 8 -4 8 0 4S8 0 12 4S20 8 24 4S32 0 36 4' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E");
+    @apply font-serif text-2xl md:text-[1.75rem] leading-snug text-ink dark:text-zinc-100;
   }
 
   /* Default inline text link. */
   .link {
-    @apply text-accent-700 underline decoration-accent-300 underline-offset-[3px] transition-colors
-      hover:text-accent-800 hover:decoration-accent-600
-      dark:text-accent-300 dark:decoration-accent-600 dark:hover:text-accent-200 dark:hover:decoration-accent-300;
+    @apply underline decoration-zinc-300 dark:decoration-zinc-600 underline-offset-[3px]
+      transition-colors hover:text-accent-700 hover:decoration-accent-600
+      dark:hover:text-accent-300 dark:hover:decoration-accent-400;
   }
 
   .nav-link {
-    @apply text-sm text-ink-muted transition-colors hover:text-accent-700 dark:text-zinc-300 dark:hover:text-white;
+    @apply text-sm text-ink-muted transition-colors hover:text-ink dark:text-zinc-400 dark:hover:text-zinc-100;
   }
 
   .nav-link.is-active {
-    @apply text-accent-800 dark:text-white font-semibold;
+    @apply text-ink dark:text-zinc-100 font-medium;
   }
 
   /* Left side rail links (scroll-spied on the homepage). */
   .rail-link {
     @apply block border-l-2 border-transparent py-1 pl-4 text-[13px] leading-snug
       text-ink-subtle transition-colors hover:text-ink
-      dark:text-zinc-400 dark:hover:text-zinc-100;
+      dark:text-zinc-500 dark:hover:text-zinc-200;
   }
 
   .rail-link.is-active {
-    @apply border-accent-600 text-accent-800 font-semibold dark:border-accent-300 dark:text-white;
+    @apply border-accent-600 text-ink font-medium dark:border-accent-400 dark:text-zinc-100;
   }
 
   /* Icon-and-label link to a paper's website, PDF, dataset or code. */
   .resource-link {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-accent-50 px-3 py-1.5
-      text-[13px] font-medium text-accent-800 transition-colors hover:bg-accent-700 hover:text-white
-      dark:bg-zinc-800 dark:text-accent-200 dark:hover:bg-accent-300 dark:hover:text-accent-900;
+    @apply inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-paper-raised px-2.5 py-1
+      text-[13px] font-medium text-ink transition-colors hover:border-accent-600 hover:text-accent-700
+      dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-accent-400 dark:hover:text-accent-300;
   }
 
   .resource-link svg {
-    @apply shrink-0;
+    @apply shrink-0 text-accent-700 dark:text-accent-300;
   }
 
   .btn {
@@ -165,37 +140,7 @@
   }
 
   .meta {
-    @apply text-[13px] tabular-nums text-ink-subtle dark:text-zinc-400;
-  }
-
-  /* Dated entries strung on a line, for Experience and Education. */
-  .timeline-body {
-    @apply relative ml-1.5 border-l-2 border-accent-100 pb-9 pl-6 sm:ml-0 dark:border-zinc-800;
-  }
-
-  .timeline > li:last-child .timeline-body {
-    @apply pb-0;
-  }
-
-  .timeline-body::before {
-    content: '';
-    @apply absolute -left-[8px] top-1.5 h-3.5 w-3.5 rounded-full border-[3px] border-accent-500 bg-paper
-      dark:border-accent-400 dark:bg-zinc-950;
-  }
-
-  /* Round icon buttons; `.has-labels` turns them into named pills. */
-  .social-links a {
-    @apply flex h-10 w-10 items-center justify-center gap-2 rounded-full bg-white text-accent-700
-      transition-colors hover:bg-accent-700 hover:text-white
-      dark:bg-white/10 dark:text-accent-200 dark:hover:bg-accent-300 dark:hover:text-accent-900;
-  }
-
-  footer .social-links a:not(:hover) {
-    @apply bg-accent-50 dark:bg-white/10;
-  }
-
-  .social-links.has-labels a {
-    @apply w-auto px-4 text-sm font-medium;
+    @apply font-mono text-xs text-ink-subtle dark:text-zinc-500;
   }
 }
 

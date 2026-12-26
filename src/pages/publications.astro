@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroBackdrop from '../components/HeroBackdrop.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
 import PublicationList from '../components/PublicationList.tsx';
 import { publications, ME } from '../data/publications';
 import { projects } from '../data/projects';
@@ -12,21 +12,25 @@ const pubs = [...publications].sort((a, b) => b.year - a.year);
   title="Publications"
   description="Papers by Shaden Shaar (Cornell University) on long-form video question answering, document-level event extraction, fact-checking, propaganda detection, and clinical NLP."
 >
-  <div class="bleed-root">
-  <div class="container-wide pt-10 md:pt-14">
-    <section class="relative pb-24">
-        <HeroBackdrop />
-        <h1 class="page-title">Publications</h1>
+  <div class="container-wide pt-12 md:pt-16">
+    <section class="pb-10">
+      <ScrollReveal>
+        <p class="section-label mb-3">Publications</p>
+        <h1 class="font-serif text-4xl leading-tight text-ink dark:text-zinc-100 md:text-5xl">
+          Publications
+        </h1>
         <p class="mt-4 max-w-2xl leading-relaxed text-ink-muted dark:text-zinc-300">
           {publications.length} papers across {projects.length} research threads. Filter by
           project or search to narrow down. Also on
           <a href="https://scholar.google.com/citations?user=yMArLRcAAAAJ" class="link">Google Scholar</a>.
         </p>
+      </ScrollReveal>
     </section>
 
-    <section class="pb-8 pt-8">
-      <PublicationList client:load publications={pubs} projects={projects} me={ME} />
+    <section class="pb-24">
+      <ScrollReveal>
+        <PublicationList client:load publications={pubs} projects={projects} me={ME} />
+      </ScrollReveal>
     </section>
-  </div>
   </div>
 </BaseLayout>

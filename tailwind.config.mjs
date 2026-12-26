@@ -1,5 +1,3 @@
-import colors from 'tailwindcss/colors';
-
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
@@ -7,54 +5,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Ocean blue, sampled from the sea behind the portrait.
+        // Muted teal. Reads as considered rather than default-framework blue,
+        // and holds contrast on both the warm paper and the near-black dark bg.
         accent: {
-          50: '#eef6fd',
-          100: '#d9eafa',
-          200: '#b3d5f4',
-          300: '#86bdee',
-          400: '#4f9ade',
-          500: '#2b7cc7',
-          600: '#1b62a6',
-          700: '#174f87',
-          800: '#143f6d',
-          900: '#12314f',
-        },
-        // Dry-grass gold from the same photo; for small details only.
-        coast: {
-          DEFAULT: '#f0ae2e',
-          soft: '#fdefcf',
-          deep: '#7a4d00',
-        },
-        // Follow light/dark mode through the variables in global.css.
-        sky: {
-          ...colors.sky,
-          band: 'rgb(var(--sky-band) / <alpha-value>)',
-          surf: 'rgb(var(--sky-surf) / <alpha-value>)',
+          50: '#eff6f5',
+          100: '#d8eae7',
+          200: '#b2d5d0',
+          300: '#82b9b2',
+          400: '#549b93',
+          500: '#367e76',
+          600: '#26665f',
+          700: '#1e534e',
+          800: '#1a433f',
+          900: '#173835',
         },
         ink: {
-          DEFAULT: '#1a2129',
-          muted: '#4a5460',
-          subtle: '#626d7a',
+          DEFAULT: '#1c1b18',
+          muted: '#56534c',
+          subtle: '#817d74',
         },
         paper: {
-          DEFAULT: '#fffefb',
-          raised: '#ffffff',
+          DEFAULT: '#f6f3ed',
+          raised: '#fdfbf7',
         },
-        // 300 and below are light-mode lines and fills; 400 and up are the
-        // dark-mode text and navy surfaces.
+        // Light-mode zinc shades are warmed to sit on the paper without a grey
+        // cast; 400 and up keep Tailwind's neutrals, which dark mode relies on.
         zinc: {
-          50: '#f7f9fb',
-          100: '#eef2f6',
-          200: '#dfe6ed',
-          300: '#c5d0db',
-          400: '#aab5c2',
-          500: '#8b97a6',
-          600: '#566373',
-          700: '#36465a',
-          800: '#22303f',
-          900: '#152130',
-          950: '#0c1520',
+          50: '#f8f6f2',
+          100: '#efece5',
+          200: '#e3ded3',
+          300: '#cfc9bc',
+          400: '#a1a1aa',
+          500: '#71717a',
+          600: '#52525b',
+          700: '#3f3f46',
+          800: '#27272a',
+          900: '#18181b',
+          950: '#09090b',
         },
       },
       fontFamily: {

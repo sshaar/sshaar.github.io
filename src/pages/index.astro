@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
+import NewsItem from '../components/NewsItem.astro';
 import SectionNav from '../components/SectionNav.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 import SelectedPublications from '../components/SelectedPublications.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import type { ComponentProps } from 'astro/types';
 import { getCollection } from 'astro:content';
 import { publications, ME } from '../data/publications';
 import { projects } from '../data/projects';
@@ -40,23 +42,10 @@ const sections = [
   { id: 'contact', label: 'Contact' },
 ];
 
-// Icon and colour beside each news item, by what kind of news it is.
-const newsKinds = {
-  paper: {
-    tile: 'bg-accent-100 text-accent-700 dark:bg-accent-800 dark:text-accent-200',
-    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/>',
-  },
-  visit: {
-    tile: 'bg-coast-soft text-coast-deep dark:bg-amber-900/50 dark:text-amber-200',
-    icon: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
-  },
-  work: {
-    tile: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200',
-    icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
-  },
-};
-
-const news: { date: string; kind: keyof typeof newsKinds; body: string }[] = [
+// Newest first. Items past the first NEWS_SHOWN sit behind "Show all news", whose
+// <details> is column-reversed so the control stays below the list when open.
+const NEWS_SHOWN = 5;
+const news: ComponentProps<typeof NewsItem>[] = [
   {
     date: 'Dec 2026',
     kind: 'paper',
@@ -195,20 +184,25 @@ const profileJsonLd = {
       <section id="news" class="py-10">
         <ScrollReveal>
           <h2 class="section-heading mb-6">News</h2>
-          <ul class="card divide-y divide-zinc-200 dark:divide-zinc-800">
-            {news.map((n) => (
-              <li class="grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-0.5 px-4 py-4 sm:grid-cols-[2.25rem_4.5rem_1fr] sm:px-5">
-                <span
-                  class={`row-span-2 flex h-9 w-9 items-center justify-center rounded-lg sm:row-span-1 ${newsKinds[n.kind].tile}`}
-                  aria-hidden="true"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={newsKinds[n.kind].icon} />
-                </span>
-                <span class="meta sm:pt-2">{n.date}</span>
-                <p class="sm:pt-1.5 text-[15px] leading-relaxed text-ink-muted dark:text-zinc-300" set:html={n.body} />
-              </li>
-            ))}
-          </ul>
+          <div class="card overflow-hidden">
+            <ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
+              {news.slice(0, NEWS_SHOWN).map((n) => <NewsItem {...n} />)}
+            </ul>
+            {news.length > NEWS_SHOWN && (
+              <details class="group flex flex-col-reverse">
+                <summary class="border-t border-zinc-200 dark:border-zinc-800 flex cursor-pointer list-none items-center justify-center gap-1 px-5 py-3 text-sm font-medium text-accent-700 transition-colors hover:bg-accent-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-500 dark:text-accent-300 dark:hover:bg-zinc-900 [&::-webkit-details-marker]:hidden">
+                  <span class="group-open:hidden">Show all news ({news.length})</span>
+                  <span class="hidden group-open:inline">Show less</span>
+                  <svg class="transition-transform group-open:rotate-180 motion-reduce:transition-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </summary>
+                <ul class="divide-y divide-zinc-200 border-t border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+                  {news.slice(NEWS_SHOWN).map((n) => <NewsItem {...n} />)}
+                </ul>
+              </details>
+            )}
+          </div>
         </ScrollReveal>
       </section>
 

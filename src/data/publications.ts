@@ -325,7 +325,7 @@ export const publications: Publication[] = [
     year: 2021,
     type: 'conference',
     url: 'https://doi.org/10.1609/icwsm.v15i1.18114',
-    datasetUrl: 'https://doi.org/10.7910/DVN/XYK2UE',
+    datasetUrl: 'https://github.com/firojalam/COVID-19-tweets-for-check-worthiness',
     posterUrl: 'https://alt.qcri.org/tools/COVID-19-poster.pdf',
     projects: ['covid', 'fact-checking'],
     citations: 163,

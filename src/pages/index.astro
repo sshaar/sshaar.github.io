@@ -34,8 +34,8 @@ const fmtRange = (start: Date, end: Date | undefined, ongoing: boolean) => {
 const sections = [
   { id: 'about', label: 'About' },
   { id: 'news', label: 'News' },
-  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
   { id: 'publications', label: 'Publications' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -153,7 +153,7 @@ const personJsonLd = {
       </section>
 
       <!-- News -->
-      <section id="news" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="news" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
         <ScrollReveal>
           <h2 class="section-heading mb-6">News</h2>
           <ul class="card divide-y divide-zinc-200 dark:divide-zinc-800">
@@ -172,16 +172,8 @@ const personJsonLd = {
         </ScrollReveal>
       </section>
 
-      <!-- Projects -->
-      <section id="projects" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
-        <ScrollReveal>
-          <h2 class="section-heading mb-6">Projects</h2>
-          <ProjectShowcase />
-        </ScrollReveal>
-      </section>
-
       <!-- Experience -->
-      <section id="experience" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="experience" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
         <ScrollReveal>
           <h2 class="section-heading mb-8">Experience</h2>
           <ul class="space-y-8">
@@ -211,8 +203,16 @@ const personJsonLd = {
         </ScrollReveal>
       </section>
 
+      <!-- Projects -->
+      <section id="projects" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
+        <ScrollReveal>
+          <h2 class="section-heading mb-6">Projects</h2>
+          <ProjectShowcase />
+        </ScrollReveal>
+      </section>
+
       <!-- Selected publications -->
-      <section id="publications" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="publications" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
         <ScrollReveal>
           <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h2 class="section-heading">Selected publications</h2>
@@ -230,7 +230,7 @@ const personJsonLd = {
       </section>
 
       <!-- Education -->
-      <section id="education" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="education" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
         <ScrollReveal>
           <h2 class="section-heading mb-8">Education</h2>
           <ul class="space-y-5">
@@ -252,7 +252,7 @@ const personJsonLd = {
       </section>
 
       <!-- Contact -->
-      <section id="contact" class="scroll-mt-24 border-t border-zinc-200 py-12 pb-8 dark:border-zinc-800">
+      <section id="contact" class="border-t border-zinc-200 py-12 pb-8 dark:border-zinc-800">
         <ScrollReveal>
           <h2 class="section-heading mb-4">Contact</h2>
           <p class="max-w-xl leading-relaxed text-ink-muted dark:text-zinc-300">

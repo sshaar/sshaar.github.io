@@ -60,7 +60,7 @@ const news: { date: string; kind: keyof typeof newsKinds; body: string }[] = [
   {
     date: 'Dec 2026',
     kind: 'paper',
-    body: '<em>LF-VideoQA</em>, our benchmark of long-form theory-of-mind questions over full-length movies, was accepted to <strong>ICLR 2027</strong>.',
+    body: '<a href="/LFVideoQA/" class="link"><em>LF-VideoQA</em></a>, our benchmark of long-form theory-of-mind questions over full-length movies, was accepted to <strong>ICLR 2027</strong>.',
   },
   {
     date: 'Sep 2026',
@@ -95,11 +95,12 @@ const education = [
   { school: 'Carnegie Mellon University', location: 'Doha, Qatar', degree: 'BS in Computer Science', detail: 'Minor in Mathematics · College and University Honors', award: '50% Academic Merit Scholarship (2015)', dates: '2015 — 2019' },
 ];
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
+const person = {
   '@type': 'Person',
   name: 'Shaden Shaar',
-  url: 'https://sshaar.github.io',
+  url: 'https://sshaar.github.io/',
+  description:
+    'Computer Science PhD candidate at Cornell University working on NLP and multimodal AI.',
   image: 'https://sshaar.github.io/portrait.jpg',
   jobTitle: 'PhD Candidate in Computer Science',
   affiliation: {
@@ -111,17 +112,35 @@ const personJsonLd = {
     { '@type': 'CollegeOrUniversity', name: 'Cornell University', url: 'https://www.cornell.edu' },
     { '@type': 'CollegeOrUniversity', name: 'Carnegie Mellon University', url: 'https://www.cmu.edu' },
   ],
+  knowsAbout: [
+    'Natural language processing',
+    'Long-form video understanding',
+    'Video question answering',
+    'Event extraction',
+    'Automated fact-checking',
+    'Propaganda detection',
+    'Clinical NLP',
+  ],
   sameAs: [
     'https://github.com/sshaar',
     'https://scholar.google.com/citations?user=yMArLRcAAAAJ',
     'https://www.linkedin.com/in/shaden-shaar-7a33a2167/',
     'https://x.com/shadenshaar',
+    'https://www.cs.cornell.edu/people/shaden-shaar',
+    'https://openreview.net/profile?id=~Shaden_Shaar1',
   ],
+};
+
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: 'https://sshaar.github.io/',
+  mainEntity: person,
 };
 ---
 
 <BaseLayout>
-  <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(profileJsonLd)} />
 
   <div class="bleed-root">
   <div class="page-shell pt-10 md:pt-14">
@@ -204,19 +223,32 @@ const personJsonLd = {
                   {fmtRange(e.data.startDate, e.data.endDate, e.data.ongoing)}
                 </span>
                 <div class="timeline-body">
-                  <h3 class="font-semibold text-ink dark:text-zinc-100">
-                    {e.data.title}, <span class="text-accent-600 dark:text-accent-300">{e.data.organization}</span>
-                  </h3>
-                  {e.data.location && (
-                    <p class="mt-0.5 text-[13px] text-ink-subtle dark:text-zinc-400">{e.data.location}</p>
-                  )}
-                  {e.data.bullets && e.data.bullets.length > 0 ? (
-                    <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-muted marker:text-accent-400 dark:text-zinc-400 dark:marker:text-accent-500 list-disc pl-4">
-                      {e.data.bullets.map((b) => <li>{b}</li>)}
-                    </ul>
-                  ) : e.data.description ? (
-                    <p class="mt-2 text-sm leading-relaxed text-ink-muted dark:text-zinc-400">{e.data.description}</p>
-                  ) : null}
+                  <details class="group">
+                    <summary class="-mx-3 -my-2 flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg px-3 py-2 transition-colors hover:bg-accent-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500 dark:hover:bg-zinc-900 [&::-webkit-details-marker]:hidden">
+                      <div>
+                        <h3 class="font-semibold text-ink dark:text-zinc-100">
+                          {e.data.title}, <span class="text-accent-600 dark:text-accent-300">{e.data.organization}</span>
+                        </h3>
+                        {e.data.location && (
+                          <p class="mt-0.5 text-[13px] text-ink-subtle dark:text-zinc-400">{e.data.location}</p>
+                        )}
+                      </div>
+                      <span class="mt-0.5 flex shrink-0 items-center gap-1 text-[13px] font-medium text-accent-700 dark:text-accent-300">
+                        <span class="group-open:hidden">Details</span>
+                        <span class="hidden group-open:inline">Hide</span>
+                        <svg class="transition-transform group-open:rotate-180 motion-reduce:transition-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                      </span>
+                    </summary>
+                    {e.data.bullets && e.data.bullets.length > 0 ? (
+                      <ul class="mt-4 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-ink-muted marker:text-accent-400 dark:text-zinc-400 dark:marker:text-accent-500">
+                        {e.data.bullets.map((b) => <li>{b}</li>)}
+                      </ul>
+                    ) : e.data.description ? (
+                      <p class="mt-4 text-sm leading-relaxed text-ink-muted dark:text-zinc-400">{e.data.description}</p>
+                    ) : null}
+                  </details>
                 </div>
               </li>
             ))}

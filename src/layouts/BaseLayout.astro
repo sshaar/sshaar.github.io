@@ -9,11 +9,14 @@ interface Props {
 }
 
 const {
-  title = 'Shaden Shaar',
-  description = 'Shaden Shaar — PhD candidate in Computer Science at Cornell University, working on long-form input understanding across vision-and-language tasks.',
+  title,
+  description = 'Shaden Shaar is a Computer Science PhD candidate at Cornell University working on NLP and multimodal AI: long-form video understanding, video question answering, event extraction, and fact-checking.',
 } = Astro.props;
 
-const pageTitle = title === 'Shaden Shaar' ? title : `${title} · Shaden Shaar`;
+const pageTitle = title
+  ? `${title} · Shaden Shaar`
+  : 'Shaden Shaar · NLP & Video Understanding Researcher, Cornell';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -25,10 +28,14 @@ const pageTitle = title === 'Shaden Shaar' ? title : `${title} · Shaden Shaar`;
     <meta name="google-site-verification" content="S0p3W-DAbup0Q5FFwxQnau4RO0j7hXjQJiiwviNbuSk" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content="Shaden Shaar" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://sshaar.github.io/portrait.jpg" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <link rel="preconnect" href="https://rsms.me/" />

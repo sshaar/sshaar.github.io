@@ -4,14 +4,18 @@ import mdx from '@astrojs/mdx';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import rehypeSlug from 'rehype-slug';
+import { legacyRedirects } from './src/data/legacyRedirects.mjs';
+
+const SITE = 'https://sshaar.github.io';
+const legacyUrls = new Set(Object.keys(legacyRedirects).map((p) => `${SITE}/${p}/`));
 
 export default defineConfig({
-  site: 'https://sshaar.github.io',
+  site: SITE,
   integrations: [
     react(),
     mdx(),
     tailwind({ applyBaseStyles: false }),
-    sitemap(),
+    sitemap({ filter: (page) => !legacyUrls.has(page) }),
   ],
   markdown: {
     rehypePlugins: [rehypeSlug],

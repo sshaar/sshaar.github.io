@@ -38,6 +38,21 @@ export const ME = 'Shaden Shaar';
 // Canonical author string reused across papers (keep short forms — display formatter will expand "et al." where needed)
 export const publications: Publication[] = [
   {
+    id: 'shaar-2027-lf-videoqa',
+    title: 'LF-VideoQA: Evaluating Long-Video Understanding with Long-Form Theory-of-Mind Questions',
+    authors: [ME, 'B. Thymes', 'M. Aldaye', 'C. Cardie', 'B. Hariharan'],
+    venue: 'International Conference on Learning Representations',
+    venueShort: 'ICLR',
+    year: 2027,
+    type: 'conference',
+    projects: ['multimodal-video-qa'],
+    url: 'https://arxiv.org/abs/2611.00383',
+    selected: true,
+    image: '/publications/lf-videoqa.jpg',
+    description:
+      'A benchmark of more than 6,300 open-ended theory-of-mind questions over 94 recent films, where each answer has to combine evidence from scenes spread across the movie. Answers are scored against question-specific rubrics, and even models given the full screenplay leave out many of the required claims.',
+  },
+  {
     id: 'frye-2026-heart-transplant',
     title:
       'Thematic Analysis of Accepted Exception Requests for Heart Transplant Candidates Using a Large Language Model',

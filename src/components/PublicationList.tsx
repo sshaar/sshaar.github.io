@@ -21,6 +21,7 @@ const typeLabel: Record<Publication['type'], string> = {
 // venues fall back to 12 so they sort last.
 const VENUE_MONTH: Record<string, number> = {
   ECIR: 4,
+  ICLR: 4,
   LREC: 5,
   JHLT: 5,
   ICWSM: 6,

@@ -42,7 +42,7 @@ const sections = [
 const news = [
   {
     date: 'Dec 2026',
-    body: '<em>LF-VideoQA</em>, our benchmark of long-form theory-of-mind questions over full-length movies, was accepted to <strong>ICLR 2027</strong>.',
+    body: '<a href="/LFVideoQA/" class="link"><em>LF-VideoQA</em></a>, our benchmark of long-form theory-of-mind questions over full-length movies, was accepted to <strong>ICLR 2027</strong>.',
   },
   {
     date: 'Sep 2026',
@@ -72,11 +72,12 @@ const education = [
   { school: 'Carnegie Mellon University', location: 'Doha, Qatar', degree: 'BS in Computer Science', detail: 'Minor in Mathematics · College and University Honors', award: '50% Academic Merit Scholarship (2015)', dates: '2015 — 2019' },
 ];
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
+const person = {
   '@type': 'Person',
   name: 'Shaden Shaar',
-  url: 'https://sshaar.github.io',
+  url: 'https://sshaar.github.io/',
+  description:
+    'Computer Science PhD candidate at Cornell University working on NLP and multimodal AI.',
   image: 'https://sshaar.github.io/portrait.jpg',
   jobTitle: 'PhD Candidate in Computer Science',
   affiliation: {
@@ -88,17 +89,35 @@ const personJsonLd = {
     { '@type': 'CollegeOrUniversity', name: 'Cornell University', url: 'https://www.cornell.edu' },
     { '@type': 'CollegeOrUniversity', name: 'Carnegie Mellon University', url: 'https://www.cmu.edu' },
   ],
+  knowsAbout: [
+    'Natural language processing',
+    'Long-form video understanding',
+    'Video question answering',
+    'Event extraction',
+    'Automated fact-checking',
+    'Propaganda detection',
+    'Clinical NLP',
+  ],
   sameAs: [
     'https://github.com/sshaar',
     'https://scholar.google.com/citations?user=yMArLRcAAAAJ',
     'https://www.linkedin.com/in/shaden-shaar-7a33a2167/',
     'https://x.com/shadenshaar',
+    'https://www.cs.cornell.edu/people/shaden-shaar',
+    'https://openreview.net/profile?id=~Shaden_Shaar1',
   ],
+};
+
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: 'https://sshaar.github.io/',
+  mainEntity: person,
 };
 ---
 
 <BaseLayout>
-  <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(profileJsonLd)} />
 
   <div class="page-shell pt-12 md:pt-16">
     <SectionNav sections={sections} />

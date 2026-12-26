@@ -104,7 +104,7 @@ export const publications: Publication[] = [
     projects: ['event-extraction'],
     citations: 2,
     url: 'https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.51/134151',
-    projectUrl: '/projects/triggers/',
+    projectUrl: 'https://sshaar.github.io/AreTriggersNeeded/',
     datasetUrl: 'https://github.com/WayneChen2021/Triggers-Data',
     videoUrl: 'https://aclanthology.org/2025.tacl-1.71.mp4',
     selected: true,

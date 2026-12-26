@@ -50,7 +50,7 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['multimodal-video-qa'],
     url: 'https://arxiv.org/abs/2611.00383',
-    projectUrl: '/LFVideoQA/',
+    projectUrl: 'https://sshaar.github.io/LFVideoQA/',
     datasetUrl: 'https://huggingface.co/datasets/sshaar/LFVideoQA',
     codeUrl: 'https://github.com/sshaar/LFVideoQA',
     selected: true,
@@ -84,7 +84,7 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['multimodal-video-qa'],
     url: 'https://arxiv.org/abs/2601.02536',
-    projectUrl: '/MovieRecapsQA/',
+    projectUrl: 'https://sshaar.github.io/MovieRecapsQA/',
     codeUrl: 'https://github.com/sshaar/MovieRecapsQA',
     selected: true,
     image: '/publications/movierecapsqa.jpg',
@@ -481,14 +481,18 @@ export const publications: Publication[] = [
   },
 ];
 
+export type PublicationLinkLabel = 'Website' | 'Paper' | 'Dataset' | 'Code';
+
 /** Labelled links for a paper, project page first. */
-export const publicationLinks = (pub: Publication) =>
-  [
+export const publicationLinks = (pub: Publication) => {
+  const links: { label: PublicationLinkLabel; href?: string }[] = [
     { label: 'Website', href: pub.projectUrl },
     { label: 'Paper', href: pub.url },
     { label: 'Dataset', href: pub.datasetUrl },
     { label: 'Code', href: pub.codeUrl },
-  ].filter((l): l is { label: string; href: string } => Boolean(l.href));
+  ];
+  return links.filter((l): l is { label: PublicationLinkLabel; href: string } => Boolean(l.href));
+};
 
 export const publicationsByYear = () => {
   const byYear = new Map<number, Publication[]>();

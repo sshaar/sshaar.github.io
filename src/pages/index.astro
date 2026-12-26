@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionNav from '../components/SectionNav.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
-import ProjectShowcase from '../components/ProjectShowcase.astro';
 import SelectedPublications from '../components/SelectedPublications.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
@@ -35,7 +34,6 @@ const sections = [
   { id: 'about', label: 'About' },
   { id: 'news', label: 'News' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
   { id: 'publications', label: 'Publications' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -52,7 +50,7 @@ const news = [
   },
   {
     date: 'Jun 2026',
-    body: '<a href="/MovieRecapsQA/" class="link"><em>MovieRecapsQA</em></a>, our open-ended benchmark for question-answering over full-length movies, appeared at <strong>CVPR 2026</strong>.',
+    body: '<a href="https://sshaar.github.io/MovieRecapsQA/" class="link"><em>MovieRecapsQA</em></a>, our open-ended benchmark for question-answering over full-length movies, appeared at <strong>CVPR 2026</strong>.',
   },
   {
     date: 'May 2026',
@@ -124,8 +122,8 @@ const personJsonLd = {
                   across several domains and modalities: document-level event extraction in text
                   (<a href="https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.51/134151" class="link">TACL 2025</a>),
                   and open-ended question answering over movie recaps with
-                  <a href="/MovieRecapsQA/" class="link">MovieRecapsQA</a> (CVPR 2026)
-                  and now over <a href="/LFVideoQA/" class="link">full-length films</a>. During my PhD, I have also collaborated with
+                  <a href="https://sshaar.github.io/MovieRecapsQA/" class="link">MovieRecapsQA</a> (CVPR 2026)
+                  and now over <a href="https://sshaar.github.io/LFVideoQA/" class="link">full-length films</a>. During my PhD, I have also collaborated with
                   <a href="https://www.nyp.org/" class="link">NewYork-Presbyterian Hospital</a> on
                   cardiology NLP projects, including an LLM-based analysis of
                   <a href="https://www.jhltonline.org/article/S1053-2498(26)01051-X/fulltext" class="link">UNOS exception requests</a>
@@ -200,14 +198,6 @@ const personJsonLd = {
               </li>
             ))}
           </ul>
-        </ScrollReveal>
-      </section>
-
-      <!-- Projects -->
-      <section id="projects" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
-        <ScrollReveal>
-          <h2 class="section-heading mb-6">Projects</h2>
-          <ProjectShowcase />
         </ScrollReveal>
       </section>
 

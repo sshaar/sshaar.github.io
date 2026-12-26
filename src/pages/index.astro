@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
 import SectionNav from '../components/SectionNav.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 import SelectedPublications from '../components/SelectedPublications.astro';
@@ -39,29 +40,51 @@ const sections = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const news = [
+// Icon and colour beside each news item, by what kind of news it is.
+const newsKinds = {
+  paper: {
+    tile: 'bg-accent-100 text-accent-700 dark:bg-accent-800 dark:text-accent-200',
+    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/>',
+  },
+  visit: {
+    tile: 'bg-coast-soft text-coast-deep dark:bg-amber-900/50 dark:text-amber-200',
+    icon: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  },
+  work: {
+    tile: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200',
+    icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
+  },
+};
+
+const news: { date: string; kind: keyof typeof newsKinds; body: string }[] = [
   {
     date: 'Dec 2026',
+    kind: 'paper',
     body: '<em>LF-VideoQA</em>, our benchmark of long-form theory-of-mind questions over full-length movies, was accepted to <strong>ICLR 2027</strong>.',
   },
   {
     date: 'Sep 2026',
+    kind: 'visit',
     body: 'Visiting the <strong>Berkeley NLP</strong> group this semester, working with Dr. Sewon Min.',
   },
   {
     date: 'Jun 2026',
+    kind: 'paper',
     body: '<a href="https://sshaar.github.io/MovieRecapsQA/" class="link"><em>MovieRecapsQA</em></a>, our open-ended benchmark for question-answering over full-length movies, appeared at <strong>CVPR 2026</strong>.',
   },
   {
     date: 'May 2026',
+    kind: 'paper',
     body: 'Our <strong>JHLT</strong> paper with NewYork-Presbyterian uses an LLM for thematic analysis of accepted heart-transplant exception requests.',
   },
   {
     date: 'Aug 2025',
+    kind: 'work',
     body: 'Wrapped up a summer as an Applied Scientist Intern at <strong>Zillow</strong>, building conversational real-estate agents with reinforcement learning.',
   },
   {
     date: 'May 2025',
+    kind: 'paper',
     body: '"Are Triggers Needed for Document-Level Event Extraction?" was published in <strong>TACL</strong>. Also finished an ML research engineering internship at <strong>Scale AI</strong>.',
   },
 ];
@@ -100,20 +123,19 @@ const personJsonLd = {
 <BaseLayout>
   <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
 
-  <div class="page-shell pt-12 md:pt-16">
+  <div class="bleed-root">
+  <div class="page-shell pt-10 md:pt-14">
     <SectionNav sections={sections} />
 
     <div class="page-main">
       <!-- Hero -->
-      <section id="about" class="pb-12">
-        <ScrollReveal>
-          <p class="section-label mb-3">PhD Candidate · Cornell University</p>
-          <h1 class="font-serif text-4xl leading-tight text-ink dark:text-zinc-100 md:text-5xl">
-            Shaden Shaar
-          </h1>
+      <section id="about" class="relative pb-28">
+          <HeroBackdrop />
+          <h1 class="page-title">Shaden Shaar</h1>
+          <p class="section-label mt-2">PhD Candidate, Cornell University</p>
           <div class="mt-8 grid items-start gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
             <div class="order-2 min-w-0 sm:order-1">
-              <div class="space-y-4 leading-relaxed text-ink-muted dark:text-zinc-300">
+              <div class="space-y-4 leading-relaxed text-ink dark:text-zinc-300">
                 <p>
                   I am a PhD candidate at
                   <a href="https://www.cornell.edu" class="link">Cornell University</a>, advised by Prof.
@@ -145,26 +167,26 @@ const personJsonLd = {
               alt="Shaden Shaar"
               width="280"
               height="326"
-              class="order-1 aspect-[3/4] w-44 shrink-0 rounded-xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 sm:order-2 sm:w-56 md:w-64"
+              class="order-1 aspect-[3/4] w-44 shrink-0 rounded-2xl border-4 border-white object-cover shadow-[0_12px_32px_-12px_rgb(18_49_79/0.45)] dark:border-white/15 sm:order-2 sm:w-56 md:w-72"
             />
           </div>
-        </ScrollReveal>
       </section>
 
       <!-- News -->
-      <section id="news" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="news" class="py-10">
         <ScrollReveal>
           <h2 class="section-heading mb-6">News</h2>
           <ul class="card divide-y divide-zinc-200 dark:divide-zinc-800">
-            {news.map((n, i) => (
-              <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6 sm:px-6">
-                <span class="meta flex shrink-0 items-center gap-1.5 sm:w-24">
-                  {i === 0 && (
-                    <span class="h-1.5 w-1.5 rounded-full bg-accent-600 dark:bg-accent-400" aria-hidden="true" />
-                  )}
-                  {n.date}
+            {news.map((n) => (
+              <li class="grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-0.5 px-4 py-4 sm:grid-cols-[2.25rem_4.5rem_1fr] sm:px-5">
+                <span
+                  class={`row-span-2 flex h-9 w-9 items-center justify-center rounded-lg sm:row-span-1 ${newsKinds[n.kind].tile}`}
+                  aria-hidden="true"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={newsKinds[n.kind].icon} />
                 </span>
-                <p class="text-[15px] leading-relaxed text-ink-muted dark:text-zinc-300" set:html={n.body} />
+                <span class="meta sm:pt-2">{n.date}</span>
+                <p class="sm:pt-1.5 text-[15px] leading-relaxed text-ink-muted dark:text-zinc-300" set:html={n.body} />
               </li>
             ))}
           </ul>
@@ -172,24 +194,24 @@ const personJsonLd = {
       </section>
 
       <!-- Experience -->
-      <section id="experience" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="experience" class="py-10">
         <ScrollReveal>
           <h2 class="section-heading mb-8">Experience</h2>
-          <ul class="space-y-8">
+          <ul class="timeline">
             {experiences.map((e) => (
-              <li class="grid gap-1.5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+              <li class="grid gap-1.5 sm:grid-cols-[8.5rem_1fr] sm:gap-5">
                 <span class="meta sm:pt-1">
                   {fmtRange(e.data.startDate, e.data.endDate, e.data.ongoing)}
                 </span>
-                <div>
-                  <h3 class="font-medium text-ink dark:text-zinc-100">
-                    {e.data.title} · <span class="font-normal">{e.data.organization}</span>
+                <div class="timeline-body">
+                  <h3 class="font-semibold text-ink dark:text-zinc-100">
+                    {e.data.title}, <span class="text-accent-600 dark:text-accent-300">{e.data.organization}</span>
                   </h3>
                   {e.data.location && (
-                    <p class="mt-0.5 text-xs text-ink-subtle dark:text-zinc-500">{e.data.location}</p>
+                    <p class="mt-0.5 text-[13px] text-ink-subtle dark:text-zinc-400">{e.data.location}</p>
                   )}
                   {e.data.bullets && e.data.bullets.length > 0 ? (
-                    <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-muted marker:text-zinc-400 dark:text-zinc-400 dark:marker:text-zinc-600 list-disc pl-4">
+                    <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-muted marker:text-accent-400 dark:text-zinc-400 dark:marker:text-accent-500 list-disc pl-4">
                       {e.data.bullets.map((b) => <li>{b}</li>)}
                     </ul>
                   ) : e.data.description ? (
@@ -203,11 +225,11 @@ const personJsonLd = {
       </section>
 
       <!-- Selected publications -->
-      <section id="publications" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="publications" class="py-10">
         <ScrollReveal>
           <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h2 class="section-heading">Selected publications</h2>
-            <a href="/publications/" class="text-sm text-ink-muted dark:text-zinc-400 link">
+            <a href="/publications/" class="text-sm link">
               All {publications.length} publications →
             </a>
           </div>
@@ -221,19 +243,19 @@ const personJsonLd = {
       </section>
 
       <!-- Education -->
-      <section id="education" class="border-t border-zinc-200 py-12 dark:border-zinc-800">
+      <section id="education" class="py-10">
         <ScrollReveal>
           <h2 class="section-heading mb-8">Education</h2>
-          <ul class="space-y-5">
+          <ul class="timeline">
             {education.map((e) => (
-              <li class="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+              <li class="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-5">
                 <span class="meta sm:pt-0.5">{e.dates}</span>
-                <div>
-                  <p class="font-medium text-ink dark:text-zinc-100">{e.degree}</p>
-                  <p class="text-sm text-ink-muted dark:text-zinc-400">{e.school} · {e.location}</p>
-                  {e.detail && <p class="mt-0.5 text-xs text-ink-subtle dark:text-zinc-500">{e.detail}</p>}
+                <div class="timeline-body">
+                  <p class="font-semibold text-ink dark:text-zinc-100">{e.degree}</p>
+                  <p class="text-sm text-ink-muted dark:text-zinc-400"><span class="font-medium text-accent-600 dark:text-accent-300">{e.school}</span>, {e.location}</p>
+                  {e.detail && <p class="mt-0.5 text-[13px] text-ink-subtle dark:text-zinc-400">{e.detail}</p>}
                   {e.award && (
-                    <p class="mt-0.5 text-xs font-medium text-ink-muted dark:text-zinc-300">{e.award}</p>
+                    <p class="mt-2 inline-block rounded-md bg-coast-soft px-2 py-0.5 text-[13px] font-medium text-coast-deep dark:bg-amber-900/50 dark:text-amber-200">{e.award}</p>
                   )}
                 </div>
               </li>
@@ -243,18 +265,19 @@ const personJsonLd = {
       </section>
 
       <!-- Contact -->
-      <section id="contact" class="border-t border-zinc-200 py-12 pb-8 dark:border-zinc-800">
-        <ScrollReveal>
-          <h2 class="section-heading mb-4">Contact</h2>
-          <p class="max-w-xl leading-relaxed text-ink-muted dark:text-zinc-300">
+      <section id="contact" class="py-10">
+        <ScrollReveal class="rounded-2xl bg-accent-800 px-6 py-8 dark:bg-sky-band sm:px-9 sm:py-10">
+          <h2 class="section-heading mb-4 !text-white">Contact</h2>
+          <p class="max-w-xl leading-relaxed text-accent-50">
             The best way to reach me is by email at
-            <a href="mailto:ss2753@cornell.edu" class="link font-medium text-ink dark:text-zinc-100">ss2753 [at] cornell [dot] edu</a>
+            <a href="mailto:ss2753@cornell.edu" class="font-semibold text-white underline decoration-coast decoration-2 hover:text-coast">ss2753 [at] cornell [dot] edu</a>
             — whether about roles, collaborations, or anything related to the work. A printable CV
-            is available as a <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" class="link">PDF</a>.
+            is available as a <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline decoration-coast decoration-2 hover:text-coast">PDF</a>.
           </p>
-          <SocialLinks class="mt-6" iconSize={20} />
+          <SocialLinks class="mt-7" iconSize={18} labels />
         </ScrollReveal>
       </section>
     </div>
+  </div>
   </div>
 </BaseLayout>

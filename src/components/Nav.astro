@@ -19,9 +19,9 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 
-<header class="sticky top-0 z-30 border-b border-zinc-200/80 bg-paper/85 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/85">
+<header class="sticky top-0 z-30 bg-sky-band/90 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
-    <a href="/" class="shrink-0 font-serif text-lg tracking-tight text-ink dark:text-zinc-100">
+    <a href="/" class="shrink-0 font-serif text-xl font-semibold tracking-tight text-accent-800 dark:text-white">
       Shaden Shaar
     </a>
 
@@ -54,10 +54,10 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
             <li>
               <a
                 href={site.url}
-                class="flex items-baseline justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-zinc-100 hover:text-accent-700 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-accent-300"
+                class="flex items-baseline justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent-50 hover:text-accent-700 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-accent-300"
               >
                 {site.name}
-                <span class="shrink-0 font-mono text-xs font-normal text-ink-muted dark:text-zinc-400">{site.venue}</span>
+                <span class="shrink-0 text-xs font-normal text-ink-muted dark:text-zinc-400">{site.venue}</span>
               </a>
             </li>
           ))}
@@ -100,7 +100,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     </div>
   </div>
 
-  <nav id="mobile-menu" class="hidden border-t border-zinc-200 bg-paper dark:border-zinc-800 dark:bg-zinc-950 sm:hidden" aria-label="Site (mobile)">
+  <nav id="mobile-menu" class="hidden border-t border-accent-200 bg-paper dark:border-zinc-800 dark:bg-zinc-950 sm:hidden" aria-label="Site (mobile)">
     <ul class="mx-auto max-w-6xl px-5 py-2">
       {[home, ...links].map((link, i) => (
         <>
@@ -115,7 +115,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
                     class="flex items-baseline justify-between gap-3 py-2.5 text-[15px] font-medium text-ink transition-colors hover:text-accent-700 dark:text-zinc-100 dark:hover:text-accent-300"
                   >
                     {site.name}
-                    <span class="shrink-0 font-mono text-xs font-normal text-ink-muted dark:text-zinc-400">{site.venue}</span>
+                    <span class="shrink-0 text-xs font-normal text-ink-muted dark:text-zinc-400">{site.venue}</span>
                   </a>
                 </li>
               ))}

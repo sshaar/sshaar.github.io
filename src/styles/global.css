@@ -121,20 +121,6 @@
     @apply shrink-0 text-accent-700 dark:text-accent-300;
   }
 
-  /* Sections and running text of the pages under /projects/. */
-  .project-section {
-    @apply border-t border-zinc-200 py-12 dark:border-zinc-800;
-  }
-
-  .project-text {
-    @apply mt-4 max-w-2xl leading-relaxed text-ink-muted dark:text-zinc-300;
-  }
-
-  /* A span an annotator or model marked in a text. */
-  .marked {
-    @apply rounded-sm bg-accent-200 px-0.5 text-ink [box-decoration-break:clone] dark:bg-accent-700 dark:text-zinc-50;
-  }
-
   .btn {
     @apply inline-flex items-center gap-2 rounded-lg border border-zinc-300 px-3.5 py-2 text-sm
       font-medium text-ink transition-colors hover:border-accent-600 hover:text-accent-700

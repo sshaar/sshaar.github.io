@@ -51,9 +51,9 @@ const ICONS: Record<PublicationLinkLabel, ReactNode> = {
   ),
 };
 
-/** Icon-and-label links for a paper. `omit` drops one, such as Website on the website itself. */
-export default function PublicationLinks({ pub, omit }: { pub: Publication; omit?: PublicationLinkLabel }) {
-  const links = publicationLinks(pub).filter((l) => l.label !== omit);
+/** Icon-and-label links for a paper. */
+export default function PublicationLinks({ pub }: { pub: Publication }) {
+  const links = publicationLinks(pub);
   if (links.length === 0) return null;
   return (
     <ul className="mt-3 flex flex-wrap gap-2">

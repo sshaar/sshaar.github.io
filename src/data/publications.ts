@@ -12,7 +12,7 @@ export interface Publication {
   url?: string;
   pdfUrl?: string;
   codeUrl?: string;
-  /** Project website: an outside address, or a page here under /projects/. */
+  /** Project website. */
   projectUrl?: string;
   datasetUrl?: string;
   /** Recorded talk. */
@@ -412,7 +412,7 @@ export const publications: Publication[] = [
     projects: ['propaganda'],
     citations: 93,
     url: 'https://aclanthology.org/2020.acl-demos.32/',
-    projectUrl: '/projects/prta/',
+    projectUrl: 'https://sshaar.github.io/Prta/',
     videoUrl: 'https://slideslive.com/38928622/prta-a-system-to-support-the-analysis-of-propaganda-techniques-in-the-news',
     selected: true,
     award: 'Best Demo Award, Honorable Mention',
@@ -431,7 +431,7 @@ export const publications: Publication[] = [
     projects: ['fact-checking'],
     citations: 241,
     url: 'https://aclanthology.org/2020.acl-main.332/',
-    projectUrl: '/projects/known-lie/',
+    projectUrl: 'https://sshaar.github.io/KnownLie/',
     datasetUrl: 'https://github.com/sshaar/That-is-a-Known-Lie/tree/master/data',
     codeUrl: 'https://github.com/sshaar/That-is-a-Known-Lie',
     videoUrl: 'https://slideslive.com/38929333/that-is-a-known-lie-detecting-previously-factchecked-claims',

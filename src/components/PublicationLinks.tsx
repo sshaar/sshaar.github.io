@@ -35,6 +35,22 @@ const ICONS: Record<PublicationLinkLabel, ReactNode> = {
       <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
     </g>
   ),
+  // Cube
+  Models: (
+    <g {...outline}>
+      <path d="m12 2 9 5v10l-9 5-9-5V7z" />
+      <path d="m3 7 9 5 9-5" />
+      <path d="M12 12v10" />
+    </g>
+  ),
+  // Picture in a frame
+  Poster: (
+    <g {...outline}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="m21 15-4-4L6 21" />
+    </g>
+  ),
   // Play button on a screen
   Video: (
     <g {...outline}>

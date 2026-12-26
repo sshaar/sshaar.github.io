@@ -12,9 +12,11 @@ export interface Publication {
   url?: string;
   pdfUrl?: string;
   codeUrl?: string;
-  /** Stand-alone project website. */
+  /** Project website. */
   projectUrl?: string;
   datasetUrl?: string;
+  /** Recorded talk. */
+  videoUrl?: string;
   bibtex?: string;
   citations?: number;
   findings?: boolean;
@@ -50,7 +52,7 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['multimodal-video-qa'],
     url: 'https://arxiv.org/abs/2611.00383',
-    projectUrl: '/LFVideoQA/',
+    projectUrl: 'https://sshaar.github.io/LFVideoQA/',
     datasetUrl: 'https://huggingface.co/datasets/sshaar/LFVideoQA',
     codeUrl: 'https://github.com/sshaar/LFVideoQA',
     selected: true,
@@ -84,7 +86,7 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['multimodal-video-qa'],
     url: 'https://arxiv.org/abs/2601.02536',
-    projectUrl: '/MovieRecapsQA/',
+    projectUrl: 'https://sshaar.github.io/MovieRecapsQA/',
     codeUrl: 'https://github.com/sshaar/MovieRecapsQA',
     selected: true,
     image: '/publications/movierecapsqa.jpg',
@@ -102,6 +104,9 @@ export const publications: Publication[] = [
     projects: ['event-extraction'],
     citations: 2,
     url: 'https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.51/134151',
+    projectUrl: 'https://sshaar.github.io/AreTriggersNeeded/',
+    datasetUrl: 'https://github.com/WayneChen2021/Triggers-Data',
+    videoUrl: 'https://aclanthology.org/2025.tacl-1.71.mp4',
     selected: true,
     image: '/publications/triggers.jpg',
     description:
@@ -218,6 +223,7 @@ export const publications: Publication[] = [
     citations: 45,
     findings: true,
     url: 'https://aclanthology.org/2022.findings-emnlp.151/',
+    codeUrl: 'https://github.com/firojalam/assisting-fact-checking',
     selected: true,
     image: '/publications/assisting-fact-checkers.jpg',
     description:
@@ -405,7 +411,9 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['propaganda'],
     citations: 93,
-    url: 'https://arxiv.org/abs/2005.05854',
+    url: 'https://aclanthology.org/2020.acl-demos.32/',
+    projectUrl: 'https://sshaar.github.io/Prta/',
+    videoUrl: 'https://slideslive.com/38928622/prta-a-system-to-support-the-analysis-of-propaganda-techniques-in-the-news',
     selected: true,
     award: 'Best Demo Award, Honorable Mention',
     image: '/publications/prta.jpg',
@@ -423,7 +431,10 @@ export const publications: Publication[] = [
     projects: ['fact-checking'],
     citations: 241,
     url: 'https://aclanthology.org/2020.acl-main.332/',
+    projectUrl: 'https://sshaar.github.io/KnownLie/',
+    datasetUrl: 'https://github.com/sshaar/That-is-a-Known-Lie/tree/master/data',
     codeUrl: 'https://github.com/sshaar/That-is-a-Known-Lie',
+    videoUrl: 'https://slideslive.com/38929333/that-is-a-known-lie-detecting-previously-factchecked-claims',
     selected: true,
     image: '/publications/known-lie.jpg',
     description:
@@ -481,14 +492,19 @@ export const publications: Publication[] = [
   },
 ];
 
+export type PublicationLinkLabel = 'Website' | 'Paper' | 'Dataset' | 'Code' | 'Video';
+
 /** Labelled links for a paper, project page first. */
-export const publicationLinks = (pub: Publication) =>
-  [
+export const publicationLinks = (pub: Publication) => {
+  const links: { label: PublicationLinkLabel; href?: string }[] = [
     { label: 'Website', href: pub.projectUrl },
     { label: 'Paper', href: pub.url },
     { label: 'Dataset', href: pub.datasetUrl },
     { label: 'Code', href: pub.codeUrl },
-  ].filter((l): l is { label: string; href: string } => Boolean(l.href));
+    { label: 'Video', href: pub.videoUrl },
+  ];
+  return links.filter((l): l is { label: PublicationLinkLabel; href: string } => Boolean(l.href));
+};
 
 export const publicationsByYear = () => {
   const byYear = new Map<number, Publication[]>();

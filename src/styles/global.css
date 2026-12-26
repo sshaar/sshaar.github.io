@@ -110,6 +110,17 @@
     @apply border-accent-600 text-ink font-medium dark:border-accent-400 dark:text-zinc-100;
   }
 
+  /* Icon-and-label link to a paper's website, PDF, dataset or code. */
+  .resource-link {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-paper-raised px-2.5 py-1
+      text-[13px] font-medium text-ink transition-colors hover:border-accent-600 hover:text-accent-700
+      dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-accent-400 dark:hover:text-accent-300;
+  }
+
+  .resource-link svg {
+    @apply shrink-0 text-accent-700 dark:text-accent-300;
+  }
+
   .btn {
     @apply inline-flex items-center gap-2 rounded-lg border border-zinc-300 px-3.5 py-2 text-sm
       font-medium text-ink transition-colors hover:border-accent-600 hover:text-accent-700

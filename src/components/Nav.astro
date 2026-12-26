@@ -1,9 +1,16 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import { projectSites } from '../data/projectSites';
 
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/#projects', label: 'Projects' },
+interface NavLink {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
+const home: NavLink = { href: '/', label: 'Home' };
+// "Project sites" sits between Home and these.
+const links: NavLink[] = [
   { href: '/publications/', label: 'Publications' },
   { href: '/cv.pdf', label: 'CV', external: true },
 ];
@@ -19,6 +26,43 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     </a>
 
     <nav class="hidden items-center gap-6 sm:flex" aria-label="Site">
+      <a
+        href={home.href}
+        class:list={['nav-link', { 'is-active': isActive(home.href) }]}
+        aria-current={isActive(home.href) ? 'page' : undefined}
+      >
+        {home.label}
+      </a>
+      <div id="project-sites" class="relative">
+        <button
+          id="project-sites-toggle"
+          type="button"
+          class="nav-link flex items-center gap-1 aria-expanded:text-ink dark:aria-expanded:text-zinc-100"
+          aria-expanded="false"
+          aria-controls="project-sites-list"
+        >
+          Project sites
+          <svg id="project-sites-chevron" class="transition-transform motion-reduce:transition-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <ul
+          id="project-sites-list"
+          class="absolute left-1/2 top-full mt-3 hidden w-72 -translate-x-1/2 rounded-xl border border-zinc-200 bg-paper-raised p-1.5 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+        >
+          {projectSites.map((site) => (
+            <li>
+              <a
+                href={site.url}
+                class="flex items-baseline justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-zinc-100 hover:text-accent-700 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-accent-300"
+              >
+                {site.name}
+                <span class="shrink-0 font-mono text-xs font-normal text-ink-muted dark:text-zinc-400">{site.venue}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       {links.map((link) => (
         <a
           href={link.href}
@@ -58,7 +102,26 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
 
   <nav id="mobile-menu" class="hidden border-t border-zinc-200 bg-paper dark:border-zinc-800 dark:bg-zinc-950 sm:hidden" aria-label="Site (mobile)">
     <ul class="mx-auto max-w-6xl px-5 py-2">
-      {links.map((link) => (
+      {[home, ...links].map((link, i) => (
+        <>
+        {i === 1 && (
+          <li class="py-2.5">
+            <p id="mobile-project-sites" class="text-[15px] text-ink-muted dark:text-zinc-400">Project sites</p>
+            <ul class="mt-1 border-l border-zinc-300 pl-4 dark:border-zinc-700" aria-labelledby="mobile-project-sites">
+              {projectSites.map((site) => (
+                <li>
+                  <a
+                    href={site.url}
+                    class="flex items-baseline justify-between gap-3 py-2.5 text-[15px] font-medium text-ink transition-colors hover:text-accent-700 dark:text-zinc-100 dark:hover:text-accent-300"
+                  >
+                    {site.name}
+                    <span class="shrink-0 font-mono text-xs font-normal text-ink-muted dark:text-zinc-400">{site.venue}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        )}
         <li>
           <a
             href={link.href}
@@ -74,6 +137,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
             {link.label}
           </a>
         </li>
+        </>
       ))}
     </ul>
   </nav>
@@ -94,7 +158,39 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     };
     toggle.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
     menu.addEventListener('click', (e) => {
-      if (e.target && e.target.tagName === 'A') setOpen(false);
+      if (e.target.closest('a')) setOpen(false);
+    });
+  })();
+</script>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('project-sites');
+    const toggle = document.getElementById('project-sites-toggle');
+    const list = document.getElementById('project-sites-list');
+    const chevron = document.getElementById('project-sites-chevron');
+    if (!root || !toggle || !list) return;
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open) => {
+      list.classList.toggle('hidden', !open);
+      chevron?.classList.toggle('rotate-180', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    list.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!root.contains(e.target)) setOpen(false);
+    });
+    // Tabbing past the last site closes the list.
+    root.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !root.contains(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
     });
   })();
 </script>

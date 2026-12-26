@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { Publication } from '../data/publications';
 import type { ResearchProject } from '../data/projects';
 import { COLOR_CLASSES } from '../data/projects';
-import { publicationLinks } from '../data/publications';
+import PublicationLinks from './PublicationLinks';
 
 interface Props {
   publications: Publication[];
@@ -108,13 +108,7 @@ function resolveImage(image: string | undefined): string | null {
             </p>
           )}
 
-          {(pub.projectUrl || pub.datasetUrl || pub.codeUrl) && (
-            <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted dark:text-zinc-400">
-              {publicationLinks(pub).map((l) => (
-                <a href={l.href} class="link" aria-label={`${l.label}: ${pub.title}`}>{l.label}</a>
-              ))}
-            </p>
-          )}
+          <PublicationLinks pub={pub} />
 
           {pub.projects.length > 0 && (
             <div class="mt-2.5 flex flex-wrap gap-1.5">

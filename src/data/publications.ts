@@ -12,6 +12,9 @@ export interface Publication {
   url?: string;
   pdfUrl?: string;
   codeUrl?: string;
+  /** Stand-alone project website. */
+  projectUrl?: string;
+  datasetUrl?: string;
   bibtex?: string;
   citations?: number;
   findings?: boolean;
@@ -47,6 +50,9 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['multimodal-video-qa'],
     url: 'https://arxiv.org/abs/2611.00383',
+    projectUrl: '/LFVideoQA/',
+    datasetUrl: 'https://huggingface.co/datasets/sshaar/LFVideoQA',
+    codeUrl: 'https://github.com/sshaar/LFVideoQA',
     selected: true,
     image: '/publications/lf-videoqa.jpg',
     description:
@@ -78,6 +84,8 @@ export const publications: Publication[] = [
     type: 'conference',
     projects: ['multimodal-video-qa'],
     url: 'https://arxiv.org/abs/2601.02536',
+    projectUrl: '/MovieRecapsQA/',
+    codeUrl: 'https://github.com/sshaar/MovieRecapsQA',
     selected: true,
     image: '/publications/movierecapsqa.jpg',
     description:
@@ -415,6 +423,7 @@ export const publications: Publication[] = [
     projects: ['fact-checking'],
     citations: 241,
     url: 'https://aclanthology.org/2020.acl-main.332/',
+    codeUrl: 'https://github.com/sshaar/That-is-a-Known-Lie',
     selected: true,
     image: '/publications/known-lie.jpg',
     description:
@@ -443,6 +452,7 @@ export const publications: Publication[] = [
     year: 2020,
     type: 'workshop',
     url: 'https://ceur-ws.org/Vol-2696/paper_265.pdf',
+    codeUrl: 'https://github.com/sshaar/clef2020-factchecking-task1',
     projects: ['fact-checking'],
     citations: 79,
   },
@@ -470,6 +480,15 @@ export const publications: Publication[] = [
     projects: ['early'],
   },
 ];
+
+/** Labelled links for a paper, project page first. */
+export const publicationLinks = (pub: Publication) =>
+  [
+    { label: 'Website', href: pub.projectUrl },
+    { label: 'Paper', href: pub.url },
+    { label: 'Dataset', href: pub.datasetUrl },
+    { label: 'Code', href: pub.codeUrl },
+  ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 
 export const publicationsByYear = () => {
   const byYear = new Map<number, Publication[]>();

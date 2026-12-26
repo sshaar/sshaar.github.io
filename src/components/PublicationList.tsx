@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Publication } from '../data/publications';
 import type { ResearchProject } from '../data/projects';
 import { COLOR_CLASSES } from '../data/projects';
+import { publicationLinks } from '../data/publications';
 
 interface Props {
   publications: Publication[];
@@ -261,6 +262,15 @@ export default function PublicationList({ publications, projects, me }: Props) {
                   <p className="mt-1 text-sm text-ink-muted dark:text-zinc-400">
                     {formatAuthors(pub.authors, me)}
                   </p>
+                  {(pub.projectUrl || pub.datasetUrl || pub.codeUrl) && (
+                    <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted dark:text-zinc-400">
+                      {publicationLinks(pub).map((l) => (
+                        <a key={l.label} href={l.href} className="link" aria-label={`${l.label}: ${pub.title}`}>
+                          {l.label}
+                        </a>
+                      ))}
+                    </p>
+                  )}
                   {pub.projects.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {pub.projects.map((slug) => {

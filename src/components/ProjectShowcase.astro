@@ -2,60 +2,54 @@
 import { publicationLinks } from '../data/publications';
 import { showcase } from '../data/showcase';
 
-const [featured, ...rest] = showcase;
-const featuredLinks = publicationLinks(featured.pub);
+const sites = showcase.filter((p) => p.screenshot && p.pub.projectUrl);
+const rest = showcase.filter((p) => !sites.includes(p));
 const venue = (p: (typeof showcase)[number]) => `${p.pub.venueShort ?? p.pub.venue} ${p.pub.year}`;
 ---
 
-<article class="card overflow-hidden">
-  <a href={featuredLinks[0].href} class="block" tabindex="-1" aria-hidden="true">
-    <img
-      src={featured.pub.image}
-      alt=""
-      class="aspect-[2/1] w-full border-b border-zinc-200 bg-white object-cover object-top dark:border-zinc-800"
-    />
-  </a>
-  <div class="p-5 sm:p-6">
-    <p class="meta mb-1.5">{venue(featured)}</p>
-    <h3 class="font-serif text-2xl leading-snug text-ink dark:text-zinc-100 md:text-3xl">
-      <a href={featuredLinks[0].href} class="transition-colors hover:text-accent-700 dark:hover:text-accent-300">
-        {featured.name}
+<ul class="grid gap-5 sm:grid-cols-2">
+  {sites.map((p) => (
+    <li class="card flex flex-col overflow-hidden">
+      <a href={p.pub.projectUrl} class="group block overflow-hidden border-b border-zinc-200 dark:border-zinc-800" tabindex="-1" aria-hidden="true">
+        <img
+          src={p.screenshot}
+          alt=""
+          class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+        />
       </a>
-    </h3>
-    <p class="mt-2 max-w-prose text-[15px] leading-relaxed text-ink-muted dark:text-zinc-300">
-      {featured.summary}
-    </p>
-    {featured.stats && (
-      <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-2">
-        {featured.stats.map((s) => (
-          <div class="flex flex-col-reverse">
-            <dt class="text-xs text-ink-muted dark:text-zinc-400">{s.label}</dt>
-            <dd class="font-serif text-xl text-ink dark:text-zinc-100">{s.value}</dd>
-          </div>
-        ))}
-      </dl>
-    )}
-    <div class="mt-5 flex flex-wrap gap-2">
-      {featuredLinks.map((l, i) => (
-        <a href={l.href} class={i === 0 ? 'btn-primary' : 'btn'} aria-label={`${l.label}: ${featured.name}`}>
-          {l.label}
-        </a>
-      ))}
-    </div>
-  </div>
-</article>
+      <div class="flex flex-1 flex-col p-5">
+        <p class="meta mb-1">{venue(p)}</p>
+        <h3 class="font-serif text-2xl leading-snug text-ink dark:text-zinc-100">
+          <a href={p.pub.projectUrl} class="transition-colors hover:text-accent-700 dark:hover:text-accent-300">
+            {p.name}
+          </a>
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted dark:text-zinc-300">{p.summary}</p>
+        <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-5 text-sm text-ink-muted dark:text-zinc-400">
+          <a href={p.pub.projectUrl} class="btn-primary" aria-label={`Visit the ${p.name} website`}>
+            Visit website <span aria-hidden="true">→</span>
+          </a>
+          {publicationLinks(p.pub).filter((l) => l.href !== p.pub.projectUrl).map((l) => (
+            <a href={l.href} class="link" aria-label={`${l.label}: ${p.name}`}>{l.label}</a>
+          ))}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>
 
-<ul class="mt-4 grid gap-4 sm:grid-cols-2">
+<h3 class="mb-4 mt-10 font-serif text-xl text-ink dark:text-zinc-100">More research</h3>
+<ul class="grid gap-4 sm:grid-cols-2">
   {rest.map((p) => {
     const links = publicationLinks(p.pub);
     return (
       <li class="card flex flex-col p-5">
         <p class="meta mb-1">{venue(p)}</p>
-        <h3 class="font-serif text-lg leading-snug text-ink dark:text-zinc-100">
+        <h4 class="font-serif text-lg leading-snug text-ink dark:text-zinc-100">
           <a href={links[0].href} class="transition-colors hover:text-accent-700 dark:hover:text-accent-300">
             {p.name}
           </a>
-        </h3>
+        </h4>
         <p class="mt-1.5 text-sm leading-relaxed text-ink-muted dark:text-zinc-400">{p.summary}</p>
         <p class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-sm text-ink-muted dark:text-zinc-400">
           {links.map((l) => (

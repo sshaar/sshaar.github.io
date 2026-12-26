@@ -484,7 +484,7 @@ export const publications: Publication[] = [
 /** Labelled links for a paper, project page first. */
 export const publicationLinks = (pub: Publication) =>
   [
-    { label: 'Project page', href: pub.projectUrl },
+    { label: 'Website', href: pub.projectUrl },
     { label: 'Paper', href: pub.url },
     { label: 'Dataset', href: pub.datasetUrl },
     { label: 'Code', href: pub.codeUrl },

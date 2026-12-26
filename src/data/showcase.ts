@@ -1,15 +1,17 @@
 import { publications, type Publication } from './publications';
 
 /**
- * Projects shown in the home page's "Projects" section, in display order. The
- * first one is the large featured card. Links and venue come from the paper
+ * Projects shown in the home page's "Projects" section, in display order.
+ * Entries with a `screenshot` have their own website and get a large card that
+ * links to it; the rest are listed below as smaller cards. Links and venue come from the paper
  * named by `pubId`, so they are only maintained in publications.ts.
  */
 interface ShowcaseEntry {
   pubId: string;
   name: string;
   summary: string;
-  stats?: { value: string; label: string }[];
+  /** Screenshot of the project's website, under /public. */
+  screenshot?: string;
 }
 
 const entries: ShowcaseEntry[] = [
@@ -17,17 +19,15 @@ const entries: ShowcaseEntry[] = [
     pubId: 'shaar-2027-lf-videoqa',
     name: 'LF-VideoQA',
     summary:
-      'Can a model follow what every character knows, believes, and gets wrong across a two-hour film? A benchmark of open-ended theory-of-mind questions, where each answer needs evidence from scenes spread across the movie.',
-    stats: [
-      { value: '6,327', label: 'questions' },
-      { value: '94', label: 'recent films' },
-      { value: '11', label: 'question types' },
-    ],
+      'Can a model follow what every character knows, believes, and gets wrong across a two-hour film? 6,327 open-ended theory-of-mind questions on 94 recent films, where each answer needs evidence from scenes spread across the movie.',
+    screenshot: '/projects/lf-videoqa.jpg',
   },
   {
     pubId: 'shaar-2026-movierecapsqa',
     name: 'MovieRecapsQA',
-    summary: 'An open-ended, multimodal video question-answering benchmark built from movie recaps.',
+    summary:
+      'How well do multimodal models understand a movie? About 8,200 open-ended questions built from movie recap videos, each with the facts needed to check an answer.',
+    screenshot: '/projects/movierecapsqa.jpg',
   },
   {
     pubId: 'frye-2026-heart-transplant',

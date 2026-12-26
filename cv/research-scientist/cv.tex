@@ -22,7 +22,7 @@
 % extractors (pdftotext); other parsers still see U+2011.
 \ifxetex\XeTeXgenerateactualtext=1\fi
 
-\geometry{left=1.6cm, right=1.6cm, top=1.6cm, bottom=2.2cm, footskip=1.1cm}
+\geometry{left=1.6cm, right=1.6cm, top=1.3cm, bottom=1.8cm, footskip=0.9cm}
 
 \usepackage[font=footnotesize]{subcaption}
 \usepackage{enumitem}
@@ -109,7 +109,7 @@
 \renewcommand*{\entrypositionstyle}[1]{{\fontsize{9pt}{1em}\bodyfont\itshape\color{graytext} #1}}
 \makeatother
 
-\renewcommand{\acvSectionTopSkip}{6mm}
+\renewcommand{\acvSectionTopSkip}{4.5mm}
 % Keep a sub-heading (Journals, Conferences) on the same page as its first item.
 \usepackage{needspace}
 \usepackage{lastpage}% total page count for the footer
@@ -253,8 +253,10 @@
 %        survives edits; add \newpage only if a section splits badly.
 \input{cv/aboutme.tex}
 \input{cv/education.tex}
+\Needspace{14\baselineskip}% keep the heading with its first (unbreakable) entry
 \input{cv/work_experience.tex}
 % \input{cv/research_projects.tex}   % stale: rewrite around the thesis before enabling
+\Needspace{10\baselineskip}% keep the heading with its first item
 \input{cv/publications.tex}
 \input{cv/honors.tex}
 \input{cv/services.tex}

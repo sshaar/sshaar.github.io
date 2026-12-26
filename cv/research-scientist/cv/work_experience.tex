@@ -14,6 +14,7 @@
         \item Built a home-purchase assistant: a multi-turn chatbot that answers buyer questions, tracks purchase intent over the conversation, and narrows a large listing inventory to matching properties.
         \item Post-trained the dialogue model on long multi-turn conversations, first with DPO on preference pairs over whole dialogues, then with GRPO using a trajectory-level reward rather than a per-turn reward.
         \item Built the reward model and the evaluation pipeline for this training, including rollout generation and conversation-level scoring for grounded property-search dialogue.
+        \item \textit{Technical skills:} post-training large language models with preference optimization (DPO) and policy-gradient reinforcement learning (GRPO); reward modeling for multi-turn dialogue; rollout generation and conversation-level evaluation; Python.
       \end{cvitems}
     }
 
@@ -24,10 +25,12 @@
     {Jan. 2025 -- May 2025}
     {
       \begin{cvitems}
+        \item Built an Arabic-language AI assistant for Qatar's judiciary that helps judges review active cases by creating case timelines and identifying relevant statutory laws and legal precedent.
         \item Built precedent retrieval as a hybrid RAG system over constitutional bylaws and prior Qatari Supreme Court cassation rulings: dense embedding retrieval fused with sparse lexical matching, followed by reranking of the merged candidate set.
         \item Fine-tuned an Arabic LLM with SFT on data collected specifically for Qatari court cases, for event extraction and case summarization.
         \item Designed the Arabic information-extraction pipeline: OCR over scanned filings, then event extraction that links each event to its supporting evidence spans, feeding a structured case summarizer.
         \item Deployed the above as API services behind a judge-facing case-analysis dashboard for the Qatari judicial department.
+        \item \textit{Technical skills:} reinforcement learning and supervised fine-tuning of Arabic language models; retrieval-augmented generation (dense and sparse retrieval, reranking); OCR, event extraction and summarization; API deployment.
       \end{cvitems}
     }
 
@@ -41,6 +44,7 @@
         \item Built a conditional synthetic dialogue generator for Siri training data, targeting scenarios with little or no real usage data. Mentored by Dr.\ Alex Churchill.
         \item Simulated the user side of each conversation so the pipeline produced complete multi-turn dialogues rather than isolated utterances.
         \item Conditioned generation on intent and user behavior, allowing a target dataset to be specified by requirements, and ran it zero-shot without seed dialogues.
+        \item \textit{Technical skills:} conditional text generation with language models; user simulation for multi-turn conversations; zero-shot synthetic dataset generation.
       \end{cvitems}
     }
 
@@ -51,12 +55,13 @@
     {Jul. 2019 -- Aug. 2021}
     {
       \begin{cvitems}
-        \item Research assistant advised by Dr.\ Preslav Nakov and Prof.\ Giovanni Da San Martino.
+        \item Research assistant at this non-profit research institute of Hamad Bin Khalifa University, advised by Dr.\ Preslav Nakov and Prof.\ Giovanni Da San Martino.
         \item Introduced the task of detecting previously fact-checked claims, with a retrieve-then-rerank pipeline: BM25 candidate retrieval, Sentence-BERT semantic similarity, and a learning-to-rank reranker (ACL 2020). Extended it to document-level claim retrieval and to context modeling with Transformer encoders over surrounding tweets and co-mentions (Findings of EMNLP 2022, Findings of NAACL 2022, IJCAI 2021).
         \item Built \textit{Prta}, a public system for fine-grained propaganda detection in news articles, combining span-level sequence tagging and sentence-level classification with a BERT-based multi-granularity network (ACL 2020, Best Demo Award Honorable Mention). Extended it to memes as multimodal multi-label classification with text--image fusion models (ACL 2021, SemEval-2021).
         \item Built multilingual, multi-label classifiers on fine-tuned Transformer encoders for the factuality, harmfulness, and framing of COVID-19 claims across Arabic, English, and Bulgarian social media (ICWSM 2021, Findings of EMNLP 2021, RANLP 2021, COLING 2022).
         \item Built cross-lingual emotion classifiers for low-resource languages using multilingual encoders and machine translation for transfer (LREC 2022).
         \item Co-organized shared tasks on check-worthiness estimation and verified-claim retrieval at CLEF--CheckThat! 2020 and 2021, on persuasion techniques in memes at SemEval-2021 Task 6, and at NLP4IF-2021, releasing the datasets and evaluation setups.
+        \item \textit{Technical skills:} text retrieval and ranking (BM25, Sentence-BERT, learning-to-rank); fine-tuning Transformer encoders (BERT) for sequence tagging and for multilingual, multi-label text classification; text--image classification of memes; dataset annotation and benchmark design; Python.
       \end{cvitems}
     }
 

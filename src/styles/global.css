@@ -106,7 +106,7 @@
     @apply mt-1.5 block h-2 w-12 bg-coast;
     -webkit-mask: var(--squiggle) left center / 24px 8px repeat-x;
     mask: var(--squiggle) left center / 24px 8px repeat-x;
-    --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4C4 0 8 0 12 4S20 8 24 4' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E");
+    --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M-12 4C-8 8 -4 8 0 4S8 0 12 4S20 8 24 4S32 0 36 4' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E");
   }
 
   /* Default inline text link. */
@@ -170,7 +170,7 @@
 
   /* Dated entries strung on a line, for Experience and Education. */
   .timeline-body {
-    @apply relative border-l-2 border-accent-100 pb-9 pl-6 dark:border-zinc-800;
+    @apply relative ml-1.5 border-l-2 border-accent-100 pb-9 pl-6 sm:ml-0 dark:border-zinc-800;
   }
 
   .timeline > li:last-child .timeline-body {
@@ -188,6 +188,10 @@
     @apply flex h-10 w-10 items-center justify-center gap-2 rounded-full bg-white text-accent-700
       transition-colors hover:bg-accent-700 hover:text-white
       dark:bg-white/10 dark:text-accent-200 dark:hover:bg-accent-300 dark:hover:text-accent-900;
+  }
+
+  footer .social-links a:not(:hover) {
+    @apply bg-accent-50 dark:bg-white/10;
   }
 
   .social-links.has-labels a {

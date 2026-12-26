@@ -2,11 +2,9 @@
 interface Props {
   class?: string;
   iconSize?: number;
-  /** Show each link's name beside its icon. */
-  labels?: boolean;
 }
 
-const { class: className = '', iconSize = 18, labels = false } = Astro.props;
+const { class: className = '', iconSize = 18 } = Astro.props;
 
 const links = [
   {
@@ -37,18 +35,18 @@ const links = [
 ];
 ---
 
-<ul class:list={['social-links flex flex-wrap items-center gap-2', { 'has-labels': labels }, className]} aria-label="Social links">
+<ul class={`flex items-center gap-4 ${className}`} aria-label="Social links">
   {links.map((link) => (
     <li>
       <a
         href={link.href}
-        aria-label={labels ? undefined : link.label}
-        title={labels ? undefined : link.label}
+        aria-label={link.label}
+        title={link.label}
+        class="block text-ink-muted hover:text-accent-700 dark:text-zinc-300 dark:hover:text-accent-300 transition-colors"
         target={link.href.startsWith('http') ? '_blank' : undefined}
         rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
       >
         <Fragment set:html={link.svg} />
-        {labels && link.label}
       </a>
     </li>
   ))}

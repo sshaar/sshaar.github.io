@@ -198,7 +198,7 @@ export default function PublicationList({ publications, projects, me }: Props) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search title, author, venue…"
-          className="w-full rounded-lg border border-zinc-300 bg-paper-raised dark:bg-zinc-900 px-3.5 py-2 text-sm focus:border-accent-600 focus:outline-none focus:ring-1 focus:ring-accent-600 dark:border-zinc-700"
+          className="w-full rounded-lg border border-zinc-200 bg-transparent px-3.5 py-2 text-sm focus:border-accent-600 focus:outline-none focus:ring-1 focus:ring-accent-600 dark:border-zinc-700"
         />
         <p className="meta">
           {filtered.length} of {publications.length} publications
@@ -217,7 +217,7 @@ export default function PublicationList({ publications, projects, me }: Props) {
           <div className="grid gap-x-8 sm:grid-cols-[4rem_1fr]">
             <h2
               id={`pub-${year}`}
-              className="scroll-mt-24 pt-5 font-serif text-2xl font-semibold text-accent-600 dark:text-accent-300 sm:sticky sm:top-20 sm:self-start"
+              className="scroll-mt-24 pt-5 font-serif text-2xl text-ink-subtle dark:text-zinc-600 sm:sticky sm:top-20 sm:self-start"
             >
               {year}
             </h2>
@@ -225,7 +225,7 @@ export default function PublicationList({ publications, projects, me }: Props) {
               {pubs.map((pub) => (
                 <li key={pub.id} className="py-5">
                   <p className="meta mb-1">
-                    <span className="font-semibold text-ink dark:text-zinc-200">{pub.venueShort ?? pub.venue}</span>
+                    <span className="italic">{pub.venueShort ?? pub.venue}</span>
                     {pub.findings ? ' · Findings' : ''} · {typeLabel[pub.type]}
                     {isFirstAuthor(pub, me) && (
                       <>

@@ -33,8 +33,8 @@ const fmtRange = (start: Date, end: Date | undefined, ongoing: boolean) => {
 
 const sections = [
   { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
   { id: 'news', label: 'News' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'publications', label: 'Publications' },
   { id: 'education', label: 'Education' },
@@ -152,14 +152,6 @@ const personJsonLd = {
         </ScrollReveal>
       </section>
 
-      <!-- Projects -->
-      <section id="projects" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
-        <ScrollReveal>
-          <h2 class="section-heading mb-6">Projects</h2>
-          <ProjectShowcase />
-        </ScrollReveal>
-      </section>
-
       <!-- News -->
       <section id="news" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
         <ScrollReveal>
@@ -177,6 +169,14 @@ const personJsonLd = {
               </li>
             ))}
           </ul>
+        </ScrollReveal>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
+        <ScrollReveal>
+          <h2 class="section-heading mb-6">Projects</h2>
+          <ProjectShowcase />
         </ScrollReveal>
       </section>
 

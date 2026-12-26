@@ -1,0 +1,25 @@
+---
+import { legacyRedirects } from '../data/legacyRedirects.mjs';
+
+export function getStaticPaths() {
+  return Object.entries(legacyRedirects).map(([legacy, target]) => ({
+    params: { legacy },
+    props: { target },
+  }));
+}
+
+const { target } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Page moved · Shaden Shaar</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+  </head>
+  <body>
+    <p>This page has moved to <a href={target}>{target}</a>.</p>
+  </body>
+</html>
